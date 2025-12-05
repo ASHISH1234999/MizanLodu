@@ -1,0 +1,4949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Statistics - Visual Guide</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 { margin: 0; font-size: 2.5em; }
+        p.subtitle { opacity: 0.9; font-size: 1.2em; }
+
+        /* Section Styling */
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        /* --- DIAGRAM 1: ETYMOLOGY TREE --- */
+        .tree-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .roots {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .root-box {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            width: 150px;
+            position: relative;
+        }
+
+        .root-box::after {
+            content: '⬇';
+            display: block;
+            margin-top: 10px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .trunk {
+            background: var(--primary);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- DIAGRAM 2: PLURAL VS SINGULAR --- */
+        .comparison-wrapper {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .compare-card {
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .compare-header {
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .plural-head { background-color: var(--accent); }
+        .singular-head { background-color: var(--secondary); }
+
+        .compare-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .compare-body ul { text-align: left; }
+        
+        .icon-large { font-size: 3em; display: block; margin-bottom: 10px; }
+
+        /* --- DIAGRAM 3: CHARACTERISTICS WHEEL (Grid View) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: #fff;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .feature-item:hover { transform: translateX(5px); background: #fff8f8; }
+
+        /* --- DIAGRAM 4: PROCESS FLOWCHART --- */
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .step {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .arrow {
+            flex-grow: 1;
+            height: 4px;
+            background: #ccc;
+            position: relative;
+            min-width: 50px;
+        }
+        
+        .arrow::after {
+            content: '►';
+            position: absolute;
+            right: -5px;
+            top: -10px;
+            color: #ccc;
+            font-size: 20px;
+        }
+
+        /* --- DIAGRAM 5: SCOPE GRID --- */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .scope-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .scope-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .scope-icon {
+            font-size: 2em;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .scope-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .scope-desc {
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .process-flow { flex-direction: column; }
+            .arrow { transform: rotate(90deg); min-width: 0; min-height: 50px; width: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>The World of Statistics</h1>
+        <p class="subtitle">From Complex Facts to Simple Statements</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>1. Origin (Etymology)</h2>
+        <div class="tree-diagram">
+            <div class="roots">
+                <div class="root-box"><strong>Latin</strong><br>Status</div>
+                <div class="root-box"><strong>Italian</strong><br>Statista</div>
+                <div class="root-box"><strong>German</strong><br>Statistik</div>
+            </div>
+            <div class="trunk">
+                STATISTICS<br>
+                <span style="font-size: 0.6em; font-weight: normal;">(Meaning: Political State)</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Meaning: Dual Sense</h2>
+        <div class="comparison-wrapper">
+            <div class="compare-card">
+                <div class="compare-header plural-head">PLURAL SENSE</div>
+                <div class="compare-body">
+                    <span class="icon-large">📊</span>
+                    <h3>Numerical Data</h3>
+                    <p>Aggregates of facts collected systematically.</p>
+                    <ul>
+                        <li>e.g., Malaria cases in Delhi</li>
+                        <li>e.g., Unemployment stats</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="compare-card">
+                <div class="compare-header singular-head">SINGULAR SENSE</div>
+                <div class="compare-body">
+                    <span class="icon-large">🔍</span>
+                    <h3>Statistical Methods</h3>
+                    <p>The science/principles of handling data.</p>
+                    <ul>
+                        <li>Collection & Analysis</li>
+                        <li>Applied Mathematics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Characteristics (Data)</h2>
+        <p><em>"Statistics are the straws out of which I have to make bricks."</em></p>
+        <div class="features-grid">
+            <div class="feature-item">1. Aggregate of Facts</div>
+            <div class="feature-item">2. Affected by Multiplicity of Causes</div>
+            <div class="feature-item">3. Numerically Expressed</div>
+            <div class="feature-item">4. Estimated with Accuracy</div>
+            <div class="feature-item">5. Collected Systematically</div>
+            <div class="feature-item">6. Pre-determined Purpose</div>
+            <div class="feature-item">7. Placed in Relation to Each Other</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Stages (Statistical Methods)</h2>
+        <div class="process-flow">
+            <div class="step">
+                <strong>Step 1</strong>
+                <br>Collection
+            </div>
+            <div class="arrow"></div>
+            <div class="step">
+                <strong>Step 2</strong>
+                <br>Organization
+            </div>
+            <div class="arrow"></div>
+            <div class="step">
+                <strong>Step 3</strong>
+                <br>Presentation
+            </div>
+            <div class="arrow"></div>
+            <div class="step">
+                <strong>Step 4</strong>
+                <br>Analysis
+            </div>
+            <div class="arrow"></div>
+            <div class="step">
+                <strong>Step 5</strong>
+                <br>Interpretation
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Importance & Scope</h2>
+        <div class="scope-grid">
+            <div class="scope-card">
+                <div class="scope-icon">💰</div>
+                <span class="scope-title">Economics</span>
+                <span class="scope-desc">Consumption, Production, Exchange, Public Finance</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">🏢</div>
+                <span class="scope-title">Commerce</span>
+                <span class="scope-desc">Market Research, Forecasting, Production Planning</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">📑</div>
+                <span class="scope-title">Auditing</span>
+                <span class="scope-desc">Accounting & Auditing Checks</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">🗺️</div>
+                <span class="scope-title">Planning</span>
+                <span class="scope-desc">Five Year Plans, Resource Allocation</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">🔭</div>
+                <span class="scope-title">Astronomy</span>
+                <span class="scope-desc">Movement of stars, Least squares method</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">☁️</div>
+                <span class="scope-title">Meteorology</span>
+                <span class="scope-desc">Weather forecasting, Pressure trends</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">🧬</div>
+                <span class="scope-title">Biology</span>
+                <span class="scope-desc">Heredity doctrines, Medical research</span>
+            </div>
+            <div class="scope-card">
+                <div class="scope-icon">📐</div>
+                <span class="scope-title">Mathematics</span>
+                <span class="scope-desc">Probability theory, Algebra connection</span>
+            </div>
+        </div>
+    </section>
+
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limitations & Data Collection - Visual Guide</title>
+    <style>
+        :root {
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --info: #3498db;
+            --warning: #f1c40f;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f7;
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        h1, h2, h3 { text-align: center; color: var(--dark); }
+        
+        .section-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- DIAGRAM 1: LIMITATIONS (Warning Cards) --- */
+        .limitations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .limit-card {
+            border: 2px solid var(--danger);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #fff5f5;
+            transition: transform 0.3s;
+        }
+        .limit-card:hover { transform: translateY(-5px); }
+        
+        .limit-icon { font-size: 3em; display: block; margin-bottom: 10px; }
+
+        /* Clay Metaphor Visual */
+        .clay-metaphor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .clay-box { text-align: center; padding: 0 20px; }
+        .arrow { font-size: 2em; color: var(--danger); }
+
+        /* --- DIAGRAM 2: TOOLS (Chips) --- */
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .tool-chip {
+            background: var(--info);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- DIAGRAM 3: DATA COLLECTION (Split View) --- */
+        .data-split {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .data-col {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .primary-bg { background: #e8f6f3; border-top: 5px solid var(--success); }
+        .secondary-bg { background: #eaf2f8; border-top: 5px solid var(--info); }
+        
+        .data-header { padding: 15px; text-align: center; font-weight: bold; font-size: 1.2em; }
+        .primary-header { background: var(--success); color: white; }
+        .secondary-header { background: var(--info); color: white; }
+
+        .method-list { list-style: none; padding: 20px; }
+        .method-list li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- DIAGRAM 4: CLASSIFICATION TYPES (Quad Grid) --- */
+        .quad-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .quad-item {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .quad-icon { font-size: 2.5em; display: block; margin-bottom: 10px; }
+
+        /* --- DIAGRAM 5: TREE HIERARCHY (CSS Lines) --- */
+        .tree {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+        .tree ul {
+            padding-top: 20px; 
+            position: relative;
+            transition: all 0.5s;
+        }
+        .tree li {
+            float: left; text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+        }
+        /* Connectors */
+        .tree li::before, .tree li::after{
+            content: ''; position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #ccc; width: 50%; height: 20px;
+        }
+        .tree li::after{ right: auto; left: 50%; border-left: 2px solid #ccc; }
+        .tree li:only-child::after, .tree li:only-child::before { display: none; }
+        .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+        .tree li:last-child::before{ border-right: 2px solid #ccc; border-radius: 0 5px 0 0; }
+        .tree li:first-child::after{ border-radius: 5px 0 0 0; }
+        
+        .tree ul ul::before{
+            content: ''; position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #ccc; width: 0; height: 20px;
+        }
+
+        .tree-box {
+            border: 2px solid var(--dark);
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            background: white;
+            font-weight: bold;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .quad-grid { grid-template-columns: 1fr; }
+            .data-split { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Visual Statistics Guide</h1>
+
+    <section class="section-box">
+        <h2 style="color: var(--danger);">🚫 Limitations of Statistics</h2>
+        <p style="text-align: center; font-style: italic;">"Useful servant, but dangerous if misunderstood."</p>
+        
+        <div class="limitations-grid">
+            <div class="limit-card">
+                <span class="limit-icon">👤🚫</span>
+                <h3>No Individuals</h3>
+                <p>Statistics deals with aggregates, not single cases.</p>
+            </div>
+            <div class="limit-card">
+                <span class="limit-icon">📏❓</span>
+                <h3>Quantitative Only</h3>
+                <p>Cannot measure honesty, integrity, or beauty directly.</p>
+            </div>
+            <div class="limit-card">
+                <span class="limit-icon">⚖️</span>
+                <h3>True on Average</h3>
+                <p>Laws are approximations. Individual items may differ.</p>
+            </div>
+            <div class="limit-card">
+                <span class="limit-icon">🧩</span>
+                <h3>Not the Full Story</h3>
+                <p>"Statistics are straws." Usually requires other methods too.</p>
+            </div>
+        </div>
+
+        <div class="clay-metaphor">
+            <div class="clay-box">🧱 Clay (Statistics)</div>
+            <div class="arrow">➔</div>
+            <div class="clay-box">👼 God (Good Use)</div>
+            <div class="arrow">OR</div>
+            <div class="clay-box">😈 Devil (Misuse)</div>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>🛠️ Statistical Tools in Economics</h2>
+        <div class="tools-container">
+            <div class="tool-chip">Collection</div>
+            <div class="tool-chip">Tabulation</div>
+            <div class="tool-chip">Central Tendency</div>
+            <div class="tool-chip">Dispersion</div>
+            <div class="tool-chip">Time Series</div>
+            <div class="tool-chip">Probability</div>
+            <div class="tool-chip">Index Numbers</div>
+            <div class="tool-chip">Sampling</div>
+            <div class="tool-chip">Forecasting</div>
+            <div class="tool-chip">Quality Control</div>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>📂 Collection of Data</h2>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <strong>Raw Data</strong> ➡️ <em>Processing</em> ➡️ <strong>Usable Information</strong>
+        </div>
+
+        <div class="data-split">
+            <div class="data-col primary-bg">
+                <div class="data-header primary-header">1. Primary Data (Original)</div>
+                <ul class="method-list">
+                    <li>👀 <strong>Direct Observation:</strong> Investigator goes personally.</li>
+                    <li>🗣️ <strong>Indirect Oral:</strong> Asking a third person.</li>
+                    <li>🕵️ <strong>Local Sources:</strong> Agents/Correspondents.</li>
+                    <li>📝 <strong>Questionnaires:</strong> Filled by concerned persons.</li>
+                    <li>📋 <strong>Enumerators:</strong> Government Census method.</li>
+                </ul>
+            </div>
+
+            <div class="data-col secondary-bg">
+                <div class="data-header secondary-header">2. Secondary Data (Existing)</div>
+                <ul class="method-list">
+                    <li>📰 <strong>Newspapers:</strong> & Periodicals.</li>
+                    <li>🏢 <strong>Trade Associations:</strong> Industry reports.</li>
+                    <li>🎓 <strong>Research Papers:</strong> Universities/UGC.</li>
+                    <li>🏛️ <strong>Official Govt:</strong> Central/State publications.</li>
+                    <li>🌍 <strong>Foreign Govt:</strong> International bodies.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>🗂️ Classification of Data</h2>
+        <p style="text-align: center;">Grouping data based on common characteristics.</p>
+
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+            <strong>✅ Requisites of Good Classification:</strong><br>
+            Exhaustive • Unambiguous • Mutually Exclusive • Stable • Flexible • Homogeneous
+        </div>
+
+        <div class="quad-grid">
+            <div class="quad-item">
+                <span class="quad-icon">🔢</span>
+                <strong>Quantitative</strong>
+                <p>Based on figures (Height, Weight, Marks)</p>
+            </div>
+            <div class="quad-item">
+                <span class="quad-icon">⏳</span>
+                <strong>Temporal</strong>
+                <p>Based on Time (Years, Months, Hours)</p>
+            </div>
+            <div class="quad-item">
+                <span class="quad-icon">📍</span>
+                <strong>Spatial</strong>
+                <p>Based on Location (City, State, Country)</p>
+            </div>
+            <div class="quad-item">
+                <span class="quad-icon">🏷️</span>
+                <strong>Qualitative</strong>
+                <p>Based on Attributes (Honesty, Gender, Religion)</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>🌳 Qualitative Classification Tree</h2>
+        <div class="tree">
+            <ul>
+                <li>
+                    <div class="tree-box">POPULATION</div>
+                    <ul>
+                        <li>
+                            <div class="tree-box">Male 👨</div>
+                            <ul>
+                                <li><div class="tree-box">Literate</div></li>
+                                <li><div class="tree-box">Illiterate</div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="tree-box">Female 👩</div>
+                            <ul>
+                                <li><div class="tree-box">Literate</div></li>
+                                <li><div class="tree-box">Illiterate</div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <p style="text-align: center; margin-top: 10px;">
+            <strong>Simple:</strong> One Attribute (Male/Female)<br>
+            <strong>Manifold:</strong> Multiple Attributes (Gender + Literacy)
+        </p>
+    </section>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Presentation & Tabulation</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #50e3c2;
+            --dark: #34495e;
+            --light: #f5f7fa;
+            --border: #bdc3c7;
+            --text-grey: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { text-align: center; color: var(--dark); }
+        h1 { margin-bottom: 10px; }
+        .subtitle { text-align: center; color: var(--text-grey); margin-bottom: 40px; }
+
+        /* --- SECTION 1: 3 MODES CARDS --- */
+        .modes-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .mode-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary);
+        }
+
+        .mode-icon { font-size: 2.5em; margin-bottom: 15px; display: block; }
+
+        /* --- SECTION 2: TEXTUAL PRESENTATION --- */
+        .textual-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .text-example {
+            flex: 1;
+            background: #fff9c4; /* Pale yellow like a note */
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 5px solid #f1c40f;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .pros-cons {
+            flex: 1;
+        }
+        
+        .list-group { margin-bottom: 15px; }
+        .list-group h4 { margin: 0 0 5px 0; }
+        .merit { color: #27ae60; }
+        .demerit { color: #c0392b; }
+
+        /* --- SECTION 3: TABULATION ANATOMY (The Diagram) --- */
+        /* This recreates the uploaded image using CSS Grid */
+        .blueprint-wrapper {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            margin-bottom: 50px;
+        }
+
+        .table-blueprint {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            grid-template-rows: auto auto auto 1fr auto auto;
+            border: 2px solid var(--dark);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: #fff;
+        }
+
+        .bp-cell {
+            padding: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        /* Mapping areas based on the image provided */
+        .bp-title {
+            grid-column: 1 / -1;
+            border-bottom: 2px solid var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 15px;
+            background: #ecf0f1;
+        }
+
+        .bp-boxhead {
+            grid-column: 2 / -1;
+            grid-row: 2 / 4;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            padding: 0;
+            border: none;
+            background: #eafaf1; /* Light Green tint */
+        }
+        
+        .boxhead-label {
+            position: absolute;
+            right: -30px;
+            top: 20%;
+            transform: rotate(90deg);
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            color: var(--dark);
+        }
+
+        .bp-caption-area {
+            border-bottom: 1px solid var(--border);
+            padding: 10px;
+        }
+
+        .bp-subheads {
+            display: flex;
+        }
+        .bp-sub-col { flex: 1; border-right: 1px solid var(--border); padding: 5px; font-size: 0.8em; }
+        .bp-sub-col:last-child { border-right: none; }
+
+        .bp-stub-head {
+            grid-column: 1 / 2;
+            grid-row: 2 / 4;
+            background: #eafaf1;
+            border-right: 2px solid var(--dark);
+        }
+
+        .bp-stub {
+            grid-column: 1 / 2;
+            grid-row: 4 / 5;
+            min-height: 200px;
+            background: #fdf2e9; /* Light Orange tint */
+            border-right: 2px solid var(--dark);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg); 
+            letter-spacing: 3px;
+        }
+
+        .bp-body {
+            grid-column: 2 / -1;
+            grid-row: 4 / 5;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #bdc3c7;
+            font-size: 2em;
+            letter-spacing: 5px;
+            background-image: linear-gradient(45deg, #f9f9f9 25%, transparent 25%, transparent 75%, #f9f9f9 75%, #f9f9f9), linear-gradient(45deg, #f9f9f9 25%, transparent 25%, transparent 75%, #f9f9f9 75%, #f9f9f9);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        .bp-footer {
+            grid-column: 1 / -1;
+            text-align: left;
+            padding: 10px 20px;
+            border-top: 2px solid var(--dark);
+            font-size: 0.8em;
+            font-family: monospace;
+        }
+
+        /* --- SECTION 4: OBJECTIVES GRID --- */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .obj-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: transform 0.2s;
+        }
+        .obj-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+
+        /* --- COMPARISON TABLE --- */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .comparison-table th { background: var(--dark); color: white; padding: 15px; }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid #eee; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        
+        .check { color: green; font-weight: bold; }
+        .cross { color: red; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Mode of Presentation of Data</h1>
+    <p class="subtitle">Transforming raw data into understandable formats</p>
+
+    <div class="modes-container">
+        <div class="mode-card">
+            <span class="mode-icon">📝</span>
+            <h3>Textual</h3>
+            <p>Paragraphs & Stories</p>
+        </div>
+        <div class="mode-card">
+            <span class="mode-icon">🔢</span>
+            <h3>Tabular</h3>
+            <p>Rows & Columns</p>
+        </div>
+        <div class="mode-card">
+            <span class="mode-icon">📊</span>
+            <h3>Diagrammatic</h3>
+            <p>Charts & Graphs</p>
+        </div>
+    </div>
+
+    <section class="textual-section">
+        <div class="pros-cons">
+            <h2>📝 Textual Presentation</h2>
+            <p>Presentation of data using paragraphs. Common in official enquiry reports.</p>
+            
+            <div class="list-group">
+                <h4 class="merit">👍 Merits</h4>
+                <ul>
+                    <li>Simple for laymen.</li>
+                    <li>Exact magnitude can be presented.</li>
+                </ul>
+            </div>
+            <div class="list-group">
+                <h4 class="demerit">👎 Demerits</h4>
+                <ul>
+                    <li>Dull and monotonous.</li>
+                    <li>Comparison is difficult.</li>
+                    <li>Not suitable for manifold classification.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-example">
+            <strong>Example (Hard to Read):</strong><br><br>
+            "In 1995, out of total 2,000 students, 1,400 were for graduation... Out of 1,400 Graduation students 100 were girls... In 2005, out of 800 girls 650 were for graduation..."
+        </div>
+    </section>
+
+    <section class="blueprint-wrapper">
+        <h2 style="text-align: center;">🏗️ Anatomy of a Table</h2>
+        <p style="text-align: center; margin-bottom: 30px;">"Logical and systematic arrangement in rows and columns."</p>
+        
+        <div class="table-blueprint">
+            <div class="bp-cell bp-title">
+                Table No. 1: TITLE OF THE TABLE
+            </div>
+
+            <div class="bp-stub-head bp-cell">Stub Head</div>
+            <div class="bp-boxhead">
+                <div class="bp-caption-area bp-cell">CAPTION (Column Headings)</div>
+                <div class="bp-subheads">
+                    <div class="bp-sub-col">Col 1</div>
+                    <div class="bp-sub-col">Col 2</div>
+                    <div class="bp-sub-col">Col 3</div>
+                    <div class="bp-sub-col">Col 4</div>
+                </div>
+                <span class="boxhead-label">BOX HEAD</span>
+            </div>
+
+            <div class="bp-cell bp-stub">
+                STUB (Row Headings)
+            </div>
+
+            <div class="bp-cell bp-body">
+                BODY (Data)
+            </div>
+
+            <div class="bp-cell bp-footer">
+                <strong>SOURCE NOTE:</strong> Where data came from.<br>
+                <strong>FOOT NOTE:</strong> Specific explanations.
+            </div>
+        </div>
+    </section>
+
+    <section style="margin-bottom: 50px;">
+        <h2>🎯 Objectives of Tabulation</h2>
+        <div class="objectives-grid">
+            <div class="obj-card">✨ Simplify Complex Data</div>
+            <div class="obj-card">📏 Economise Space</div>
+            <div class="obj-card">⚖️ Facilitate Comparison</div>
+            <div class="obj-card">📈 Depict Trends</div>
+            <div class="obj-card">🔍 Detect Errors</div>
+            <div class="obj-card">📚 Reference for Future</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>🆚 Textual vs. Tabular</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Textual</th>
+                    <th>Tabular</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Easy Comparison</td>
+                    <td class="cross">No</td>
+                    <td class="check">Yes</td>
+                </tr>
+                <tr>
+                    <td>Statistical Analysis</td>
+                    <td class="cross">Difficult</td>
+                    <td class="check">Possible</td>
+                </tr>
+                <tr>
+                    <td>Presentation Style</td>
+                    <td>Dull / Monotonous</td>
+                    <td>Scientific / Condensed</td>
+                </tr>
+                <tr>
+                    <td>Visuals</td>
+                    <td>Cannot support diagrams</td>
+                    <td>Must for diagrams</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrammatic Representation of Data</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00cec9;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f2f6;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { text-align: center; color: var(--dark); margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #636e72; margin-bottom: 40px; }
+
+        /* --- CARD STYLING --- */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        /* --- SECTION 1: INTRO COMPARISON --- */
+        .intro-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .feature-box {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-top: 5px solid var(--primary);
+        }
+        .icon { font-size: 2.5em; margin-bottom: 15px; display: block; }
+
+        /* --- SECTION 2: LINE CHART (SVG) --- */
+        .chart-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .data-table {
+            flex: 1;
+            font-size: 0.9em;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .data-table th { background: var(--primary); color: white; }
+
+        .svg-wrapper {
+            flex: 1.5;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 300px;
+        }
+
+        /* --- SECTION 3: BAR DIAGRAMS --- */
+        .bar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .bar-type {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .bar-type h3 { margin-top: 0; color: var(--primary); }
+        
+        /* Visualizing bars with CSS */
+        .mini-bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 60px;
+            margin-top: 10px;
+            border-bottom: 2px solid #333;
+        }
+        .mb { width: 15px; background: var(--secondary); border-radius: 3px 3px 0 0; }
+
+        /* --- SECTION 4: PIE CHART (CSS CONIC GRADIENT) --- */
+        .pie-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .pie-chart {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            /* Calculation based on your data: 
+               Photo 5% (18deg), Clay 25% (90deg), Garden 40% (144deg), Doll 10% (36deg), Book 20% (72deg)
+            */
+            background: conic-gradient(
+                #dfe6e9 0deg 18deg,    /* Photography */
+                #2ecc71 18deg 108deg,  /* Clay Modeling */
+                #34495e 108deg 252deg, /* Gardening */
+                #cce0ac 252deg 288deg, /* Doll Making */
+                #6ab04c 288deg 360deg  /* Book Binding */
+            );
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .legend {
+            list-style: none;
+            padding: 0;
+        }
+        .legend li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .dot { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+
+        .calc-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin-top: 10px;
+            border-left: 5px solid #ffc107;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Diagrammatic Presentation of Data</h1>
+    <p class="subtitle">"Pictures speak louder than numbers"</p>
+
+    <section class="card">
+        <h2>Why Diagrams?</h2>
+        <div class="intro-grid">
+            <div class="feature-box">
+                <span class="icon">👁️</span>
+                <h3>Attractive</h3>
+                <p>Hidden trends become visible instantly.</p>
+            </div>
+            <div class="feature-box">
+                <span class="icon">👥</span>
+                <h3>Universal</h3>
+                <p>Useful for both educated and uneducated people.</p>
+            </div>
+            <div class="feature-box">
+                <span class="icon">⚠️</span>
+                <h3>Less Accurate</h3>
+                <p>Tabulation is more precise than diagrams.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>I. Line Chart (Time Series)</h2>
+        <p>Best for showing <strong>trends over time</strong> (e.g., Monthly Production).</p>
+        
+        <div class="chart-container">
+            <div class="data-table-wrapper">
+                <h4>Example: Motor Car Production (2011-12)</h4>
+                <table class="data-table">
+                    <tr><th>Month</th><th>Cars</th><th>Month</th><th>Cars</th></tr>
+                    <tr><td>Jan</td><td>70</td><td>Jul</td><td>110</td></tr>
+                    <tr><td>Feb</td><td>90</td><td>Aug</td><td>125</td></tr>
+                    <tr><td>Mar</td><td>80</td><td>Sep</td><td>130</td></tr>
+                    <tr><td>Apr</td><td>120</td><td>Oct</td><td>150</td></tr>
+                    <tr><td>May</td><td>100</td><td>Nov</td><td>100</td></tr>
+                    <tr><td>Jun</td><td>120</td><td>Dec</td><td>120</td></tr>
+                </table>
+            </div>
+
+            <div class="svg-wrapper">
+                <svg viewBox="0 0 300 200" style="width:100%; height:auto;">
+                    <line x1="30" y1="180" x2="290" y2="180" stroke="#ccc" stroke-width="1"/>
+                    <line x1="30" y1="30" x2="30" y2="180" stroke="#ccc" stroke-width="1"/>
+                    
+                    <polyline points="
+                        40,150  60,130  80,140  100,100 
+                        120,120 140,100 160,110 180,95 
+                        200,90  220,70  240,120 260,100" 
+                        fill="none" stroke="#6c5ce7" stroke-width="3" />
+                    
+                    <circle cx="40" cy="150" r="3" fill="#6c5ce7" />
+                    <circle cx="100" cy="100" r="3" fill="#6c5ce7" />
+                    <circle cx="220" cy="70" r="3" fill="#fd79a8" /> <text x="10" y="100" font-size="10" transform="rotate(-90 10,100)">Production</text>
+                    <text x="150" y="195" font-size="10">Months (Jan - Dec)</text>
+                </svg>
+                <p style="text-align:center; font-size:0.8em; color:#888;">Visual representation of the Motor Car data</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>II. Bar Diagrams</h2>
+        <p>Comparison of qualitative or discrete data using rectangles of uniform width.</p>
+        
+        <div style="background: #e1f5fe; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+            <strong>Rule:</strong> If legends are long → Use Horizontal Bars. If short → Use Vertical Bars.
+        </div>
+
+        <div class="bar-grid">
+            <div class="bar-type">
+                <h3>1. Simple Bar</h3>
+                <p>One variable.</p>
+                <div class="mini-bar-chart">
+                    <div class="mb" style="height: 40%"></div>
+                    <div class="mb" style="height: 70%"></div>
+                    <div class="mb" style="height: 50%"></div>
+                </div>
+            </div>
+            <div class="bar-type">
+                <h3>2. Multiple/Grouped</h3>
+                <p>Comparing 2+ items side-by-side.</p>
+                <div class="mini-bar-chart">
+                    <div class="mb" style="height: 40%; background: #fd79a8"></div>
+                    <div class="mb" style="height: 30%; margin-right:5px"></div>
+                    <div class="mb" style="height: 60%; background: #fd79a8"></div>
+                    <div class="mb" style="height: 50%"></div>
+                </div>
+            </div>
+            <div class="bar-type">
+                <h3>3. Sub-divided</h3>
+                <p>One bar divided into components (Stack).</p>
+                <div class="mini-bar-chart">
+                    <div style="width: 20px; height: 80%; background: #ccc; display:flex; flex-direction:column-reverse;">
+                        <div style="height:30%; background:var(--secondary)"></div>
+                        <div style="height:30%; background:var(--accent)"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-type">
+                <h3>4. Percentage</h3>
+                <p>All bars = 100%. Parts are %.</p>
+            </div>
+            <div class="bar-type">
+                <h3>5. Deviation</h3>
+                <p>Shows positive & negative values (Up/Down).</p>
+            </div>
+            <div class="bar-type">
+                <h3>6. Broken Bars</h3>
+                <p>For very large values.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>III. Pie Chart (Angular Diagram)</h2>
+        <p>Circle divided into sectors proportional to the value. Total = 360°.</p>
+
+        <div class="pie-wrapper">
+            <div>
+                <div class="pie-chart"></div>
+                <p style="text-align:center; font-weight:bold; margin-top:10px;">Work Experience Preference</p>
+            </div>
+
+            <div>
+                <div class="calc-box">
+                    <strong>Formula:</strong><br>
+                    (Value ÷ Total) × 360°<br>
+                    <em>e.g., Clay: (30 ÷ 120) × 360 = 90°</em>
+                </div>
+                <br>
+                <ul class="legend">
+                    <li><span class="dot" style="background: #2ecc71"></span> Clay Modeling (30 students) - 90°</li>
+                    <li><span class="dot" style="background: #34495e"></span> Kitchen Gardening (48 students) - 144°</li>
+                    <li><span class="dot" style="background: #6ab04c"></span> Book Binding (24 students) - 72°</li>
+                    <li><span class="dot" style="background: #cce0ac"></span> Doll Making (12 students) - 36°</li>
+                    <li><span class="dot" style="background: #dfe6e9"></span> Photography (6 students) - 18°</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequency Distribution Visuals</title>
+    <style>
+        :root {
+            --primary: #8e44ad; /* Purple */
+            --secondary: #2980b9; /* Blue */
+            --accent: #f39c12; /* Orange */
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --success: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 5px solid var(--primary);
+        }
+
+        /* --- SECTION 1: THE 3 COLUMNS --- */
+        .columns-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .col-box {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+        
+        .col-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* --- SECTION 2: VARIABLE TREE (CSS Diagram) --- */
+        .tree {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .tree ul {
+            padding-top: 20px; position: relative;
+            transition: all 0.5s;
+        }
+        .tree li {
+            float: left; text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+        }
+        /* Connectors */
+        .tree li::before, .tree li::after{
+            content: ''; position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #ccc; width: 50%; height: 20px;
+        }
+        .tree li::after{ right: auto; left: 50%; border-left: 2px solid #ccc; }
+        .tree li:only-child::after, .tree li:only-child::before { display: none; }
+        .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+        .tree li:last-child::before{ border-right: 2px solid #ccc; border-radius: 0 5px 0 0; }
+        .tree li:first-child::after{ border-radius: 5px 0 0 0; }
+        .tree ul ul::before{
+            content: ''; position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #ccc; width: 0; height: 20px;
+        }
+        .tree-node {
+            border: 2px solid var(--secondary);
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            background: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .example-text { display: block; font-size: 0.75em; color: #777; font-weight: normal; margin-top: 5px; }
+
+        /* --- SECTION 3: TALLY VISUALIZER --- */
+        .tally-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .tally-mark {
+            font-family: 'Courier New', monospace;
+            font-size: 3em;
+            letter-spacing: -5px;
+            position: relative;
+        }
+        .strike {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: red;
+            top: 50%;
+            left: 0;
+            transform: rotate(-25deg);
+        }
+
+        /* --- SECTION 4: SERIES COMPARISON (Inclusive vs Exclusive) --- */
+        .series-wrapper {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .series-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .inclusive { background: #ffeaa7; border: 2px dashed var(--accent); }
+        .exclusive { background: #81ecec; border: 2px solid var(--secondary); }
+        
+        .gap-visual {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .adjustment {
+            background: var(--dark);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* --- SECTION 5: FORMULA GRID --- */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .formula-card {
+            background: #f8f9fa;
+            border-left: 5px solid var(--success);
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2em;
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Frequency Distribution</h1>
+    <p class="subtitle">Organizing Raw Data into Understandable Tables</p>
+
+    <section class="card">
+        <h2>The 3 Pillars of a Table</h2>
+        <div class="columns-grid">
+            <div class="col-box">
+                <span class="col-number">1</span>
+                <h3>Variable (x)</h3>
+                <p>The character that varies (e.g., Age, Marks).</p>
+            </div>
+            <div class="col-box">
+                <span class="col-number">2</span>
+                <h3>Tally Marks</h3>
+                <p>Counting in blocks of 5.</p>
+                <div style="font-size: 2em; margin-top:10px;">|||| <span style="position:relative; top:-15px; left:-35px; border-bottom: 3px solid red; width: 40px; display:inline-block; transform: rotate(115deg);"></span></div>
+            </div>
+            <div class="col-box">
+                <span class="col-number">3</span>
+                <h3>Frequency (f)</h3>
+                <p>Total count of tally marks.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Types of Variables</h2>
+        <div class="tree">
+            <ul>
+                <li>
+                    <div class="tree-node" style="background:var(--dark); color:white;">VARIABLE</div>
+                    <ul>
+                        <li>
+                            <div class="tree-node">Qualitative<br>(Attributes)</div>
+                            <span class="example-text">Honesty, Color, Smell</span>
+                        </li>
+                        <li>
+                            <div class="tree-node">Quantitative<br>(Numeric)</div>
+                            <ul>
+                                <li>
+                                    <div class="tree-node">Discrete</div>
+                                    <span class="example-text">Finite Values<br>(e.g., No. of Students)</span>
+                                </li>
+                                <li>
+                                    <div class="tree-node">Continuous</div>
+                                    <span class="example-text">Any Value/Interval<br>(e.g., Height 5.4ft)</span>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Data Organization Process</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; text-align:center;">
+            <div style="flex:1;">
+                <strong>Raw Data</strong><br>
+                <span style="background:#eee; padding:5px;">17, 5, 13, 7</span>
+            </div>
+            <div style="font-size:2em; color:var(--secondary);">➜</div>
+            <div style="flex:1;">
+                <strong>Array (Ascending)</strong><br>
+                <span style="background:#dff9fb; padding:5px;">5, 7, 13, 17</span>
+            </div>
+            <div style="font-size:2em; color:var(--secondary);">➜</div>
+            <div style="flex:1;">
+                <strong>Range</strong><br>
+                <span style="border:1px solid #333; padding:5px;">17 - 5 = 12</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Types of Series & Class Limits</h2>
+        <div class="series-wrapper">
+            <div class="series-box inclusive">
+                <h3>🚫 Inclusive (Discontinuous)</h3>
+                <p>Upper limit is included in the class.</p>
+                <div class="gap-visual">
+                    1 - 10<br>
+                    <span style="color:red; font-weight:bold;">Gap of 1</span> ⬇<br>
+                    11 - 20
+                </div>
+                <p><em>10 is in first group, 11 in second.</em></p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                <span style="font-size:2em;">➜</span>
+                <span class="adjustment">Apply Correction Factor<br>(Gap ÷ 2 = 0.5)</span>
+            </div>
+
+            <div class="series-box exclusive">
+                <h3>✅ Exclusive (Continuous)</h3>
+                <p>Upper limit = Next Lower limit.</p>
+                <div class="gap-visual">
+                    0.5 - 10.5<br>
+                    ⬇ (No Gap)<br>
+                    10.5 - 20.5
+                </div>
+                <p><em>Used for Continuous Variables.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Important Statistical Formulas</h2>
+        <div class="formula-grid">
+            <div class="formula-card">
+                <strong>Class Width (i)</strong>
+                <span class="math">Upper Limit - Lower Limit</span>
+            </div>
+            <div class="formula-card">
+                <strong>Class Mark (Mid-Point)</strong>
+                <span class="math">(Upper + Lower) ÷ 2</span>
+            </div>
+            <div class="formula-card">
+                <strong>Relative Frequency</strong>
+                <span class="math">Class Freq ÷ Total Freq</span>
+            </div>
+            <div class="formula-card">
+                <strong>Percentage Frequency</strong>
+                <span class="math">(Relative Freq) × 100</span>
+            </div>
+            <div class="formula-card">
+                <strong>Frequency Density</strong>
+                <span class="math">Class Freq ÷ Class Width</span>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphical Representation of Frequency</title>
+    <style>
+        :root {
+            --bar-color: #27ae60;
+            --line-color: #2c3e50;
+            --highlight: #e74c3c;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: #2c3e50; }
+        
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        /* --- 1. PIE CHART (Car Sales) --- */
+        .pie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .pie-chart {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            /* Angles calculated: WagonR 144deg, S-Cross 108deg, Amaze 54deg, Punch 36deg, City 18deg */
+            background: conic-gradient(
+                #2ecc71 0deg 144deg,      /* Wagon R */
+                #3498db 144deg 252deg,    /* S-Cross */
+                #9b59b6 252deg 306deg,    /* Amaze */
+                #f1c40f 306deg 342deg,    /* Punch */
+                #e74c3c 342deg 360deg     /* City */
+            );
+            border: 5px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .legend-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 0.9em; }
+        .color-box { width: 15px; height: 15px; margin-right: 10px; border-radius: 3px; }
+
+        /* --- 2. HISTOGRAM (Unequal Widths) --- */
+        .histo-wrapper {
+            display: flex;
+            align-items: flex-end;
+            height: 300px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            padding: 0 10px 10px 10px;
+            gap: 2px;
+            position: relative;
+        }
+
+        .bar {
+            background: var(--bar-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-size: 0.7em;
+            padding-top: 5px;
+            transition: height 0.5s;
+            border: 1px solid white;
+            position: relative;
+        }
+        
+        .bar:hover { opacity: 0.8; }
+        
+        /* Bar Labels */
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            font-size: 0.7em;
+            color: #333;
+            transform: rotate(-45deg);
+            white-space: nowrap;
+        }
+        
+        .y-axis-label {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: rotate(-90deg);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* --- 3. OGIVES (SVG) --- */
+        .ogive-container {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px;
+        }
+
+        /* --- TABLES --- */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+        .data-table th, .data-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .data-table th { background: #f8f9fa; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Graphical Representation of Data</h1>
+
+    <section class="card">
+        <h2>1. Pie Diagram (Car Sales)</h2>
+        <p>Total Sales: 180 Cars</p>
+        
+        <div class="pie-container">
+            <div class="pie-chart"></div>
+            
+            <div class="legend">
+                <h3>Key:</h3>
+                <div class="legend-item"><div class="color-box" style="background:#2ecc71"></div> Wagon R (72) - 40%</div>
+                <div class="legend-item"><div class="color-box" style="background:#3498db"></div> S-Cross (54) - 30%</div>
+                <div class="legend-item"><div class="color-box" style="background:#9b59b6"></div> Amaze (27) - 15%</div>
+                <div class="legend-item"><div class="color-box" style="background:#f1c40f"></div> Punch (18) - 10%</div>
+                <div class="legend-item"><div class="color-box" style="background:#e74c3c"></div> City (9) - 5%</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>2. Histogram (Unequal Class Intervals)</h2>
+        <p><strong>Concept:</strong> Jab class width alag hoti hai (e.g., 10-14 vs 50-74), hum height ke liye Frequency nahi, balki <strong>Frequency Density</strong> use karte hain.</p>
+        <p><em>Formula: Frequency Density = Freq ÷ Class Width</em></p>
+
+        <div style="margin-top: 40px; padding-bottom: 40px;">
+            <div class="histo-wrapper">
+                <span class="y-axis-label">Freq Density</span>
+                
+                <div class="bar" style="height: 32px; width: 6%;">0.8 <span class="bar-label">10-14</span></div>
+                <div class="bar" style="height: 96px; width: 6%;">2.4 <span class="bar-label">15-19</span></div>
+                <div class="bar" style="height: 80px; width: 12%;">2.0 <span class="bar-label">20-29</span></div>
+                <div class="bar" style="height: 72px; width: 12%;">1.8 <span class="bar-label">30-39</span></div>
+                <div class="bar" style="height: 56px; width: 12%;">1.4 <span class="bar-label">40-49</span></div>
+                <div class="bar" style="height: 40px; width: 30%;">1.0 <span class="bar-label">50-74</span></div>
+                <div class="bar" style="height: 16px; width: 30%;">0.4 <span class="bar-label">75-99</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>3. Frequency Polygon</h2>
+        <p>Histogram bars ke <strong>Mid-Points</strong> ko join karne se Frequency Polygon banta hai.</p>
+        
+        <svg viewBox="0 0 400 220" style="width:100%; border:1px solid #eee; background:#fff;">
+            <line x1="20" y1="200" x2="380" y2="200" stroke="#333" stroke-width="2"/> <line x1="20" y1="10" x2="20" y2="200" stroke="#333" stroke-width="2"/> <rect x="30" y="194" width="40" height="6" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="70" y="172" width="40" height="28" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="110" y="65" width="40" height="135" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="150" y="20" width="40" height="180" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="190" y="42" width="40" height="158" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="230" y="155" width="40" height="45" fill="#a29bfe" opacity="0.5" stroke="white"/>
+            <rect x="270" y="189" width="40" height="11" fill="#a29bfe" opacity="0.5" stroke="white"/>
+
+            <polyline points="
+                10,200 
+                50,194 
+                90,172 
+                130,65 
+                170,20 
+                210,42 
+                250,155 
+                290,189 
+                330,200" 
+                fill="none" stroke="#d63031" stroke-width="2" stroke-dasharray="5,5"
+            />
+            
+            <circle cx="170" cy="20" r="3" fill="red" />
+            <circle cx="210" cy="42" r="3" fill="red" />
+
+            <text x="170" y="15" font-size="10" fill="red" text-anchor="middle">Polygon</text>
+        </svg>
+    </section>
+
+    <section class="card">
+        <h2>4. Ogives (Wage Distribution)</h2>
+        <p>Jahan "Less Than" aur "More Than" curve milte hain, wo point <strong>Median</strong> hota hai.</p>
+        
+        <svg viewBox="0 0 400 250" style="width:100%; border:1px solid #eee; background:#fff;">
+            <line x1="40" y1="220" x2="380" y2="220" stroke="#333" />
+            <line x1="40" y1="20" x2="40" y2="220" stroke="#333" />
+            
+            <polyline points="
+                40,220 
+                80,195 
+                120,165 
+                160,115 
+                200,70 
+                240,40 
+                280,25 
+                320,20" 
+                fill="none" stroke="#27ae60" stroke-width="3" 
+            />
+            <text x="280" y="20" fill="#27ae60" font-weight="bold">Less Than ↗</text>
+
+            <polyline points="
+                40,20 
+                80,45 
+                120,75 
+                160,125 
+                200,168 
+                240,198 
+                280,214 
+                320,220" 
+                fill="none" stroke="#e74c3c" stroke-width="3" 
+            />
+            <text x="45" y="15" fill="#e74c3c" font-weight="bold">↘ More Than</text>
+
+            <line x1="165" y1="120" x2="165" y2="220" stroke="#333" stroke-dasharray="4" />
+            <circle cx="165" cy="120" r="5" fill="#333" />
+            <text x="170" y="215" font-size="12" font-weight="bold">Median ≈ 79.4</text>
+
+        </svg>
+    </section>
+
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Exam Prep - MCQs & True/False</title>
+    <style>
+        :root {
+            --correct: #27ae60;
+            --wrong: #e74c3c;
+            --primary: #8e44ad;
+            --dark: #2c3e50;
+            --light: #f5f6fa;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 { color: var(--primary); margin-bottom: 5px; }
+        .subtitle { color: #7f8c8d; }
+
+        /* --- TABS --- */
+        .section-title {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        /* --- MCQ CARD STYLE --- */
+        .quiz-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        
+        .quiz-card:hover { transform: translateY(-2px); }
+
+        .question {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        /* Interactive Details/Summary for Answers */
+        details {
+            margin-top: 15px;
+            background: #f1f2f6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary);
+            list-style: none; /* Hide default arrow */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        summary::after { content: 'Show Answer 👁️'; font-size: 0.9em; }
+        details[open] summary::after { content: 'Hide 🙈'; }
+
+        .answer-content {
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .correct-badge {
+            background: var(--correct);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .explanation {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* --- TRUE/FALSE STYLE --- */
+        .tf-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .tf-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .tf-statement { flex: 1; margin-right: 20px; }
+        
+        .tf-reveal {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .tf-answer {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none; /* Hidden by default */
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .is-true { background: #dff9fb; color: var(--correct); border: 1px solid var(--correct); }
+        .is-false { background: #ff7979; color: white; border: 1px solid var(--wrong); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Statistics Exam Prep</h1>
+        <p class="subtitle">Test your knowledge: MCQs & True/False</p>
+    </header>
+
+    <div class="section-title">📝 Multiple Choice Questions</div>
+
+    <div class="quiz-card">
+        <div class="question">1. The word ‘Statistics’ is derived from Latin word ‘Status’ which means:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (d)</span> <strong>A political state</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">2. Which one has synonymous words (Latin, German, Italian)?</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>Status, Statistik, Statista</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">3. Statistics is a tool in the hands of mankind to:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>Translate complex facts into simple statements</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">4. The word statistics in Plural form means:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (b)</span> <strong>Numerical data collected in a systematic manner</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">5. The word statistics in Singular form means:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (d)</span> <strong>The science/methods of collecting & analyzing data</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">6. Which is NOT a characteristic of Plural Statistics?</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Statistics are always graphically expressed</strong>
+                <span class="explanation">Note: Graphing is a presentation method, not a fundamental characteristic of the data itself.</span>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">8. Measurement of skewness is:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>Analysis of data</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">9. Find the odd one out:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Sampling</strong>
+                <span class="explanation">Reason: Regression, Kurtosis, and Central Tendency are Analysis methods. Sampling is a Collection method.</span>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">10. Raw data is:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (b)</span> <strong>Information which can’t be put to use directly</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">11. A collected sales figures. B used these data. What is correct?</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>B uses secondary data</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">12. Which is a method of collecting Primary Data?</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Information collected by Government through Census</strong>
+                <span class="explanation">Note: Newspapers and Journals are Secondary sources.</span>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">13. Classification of data is:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (b)</span> <strong>Arranging in groups according to common characteristics</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">14. In Statistics classification separates data into:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Different but related parts</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">15. Characteristic of good classification?</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Classification should be stable</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">16. Classification according to differences in time is called:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>Temporal Classification</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">17. Dichotomous Classification is:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (d)</span> <strong>According to presence or absence of one attribute</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">18. Tabulation condenses data so that:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (a)</span> <strong>Data may be more easily understood</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">19. Tabulation is preferred to textual because:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (b)</span> <strong>Tabulation is helpful for diagrammatic representation</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-card">
+        <div class="question">20. With respect to accuracy:</div>
+        <details>
+            <summary>Check Answer</summary>
+            <div class="answer-content">
+                <span class="correct-badge">Correct: (c)</span> <strong>Tabular presentation is preferable to Diagrammatic</strong>
+            </div>
+        </details>
+    </div>
+
+    <div class="section-title">✅ State True or False</div>
+
+    <div class="tf-grid">
+        <div class="tf-item">
+            <span class="tf-statement">1. Class boundaries extend limits to fill the gap.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">2. Exclusive series needs adjustment factor.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-false">FALSE (Inclusive needs it)</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">3. In Continuous Series lower limit represents exact value.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">4. Percentage Frequency = (Class Freq / Total Freq) × 100.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">5. In Histogram, heights are class intervals and breadth is frequency.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-false">FALSE (Height is Freq, Breadth is Class Interval)</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">6. Frequency density = Class frequency / Width.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">7. Discrete variable cannot have exact measurement.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-false">FALSE (They are exact counts)</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">8. Variables with names/attributes are called descriptive variables.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-false">FALSE (Called Qualitative/Attributes)</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">9. Raw data is original form before processing.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+
+        <div class="tf-item">
+            <span class="tf-statement">10. Variable is any character that varies from individual to individual.</span>
+            <button class="tf-reveal" onclick="this.nextElementSibling.style.display='block'">Reveal</button>
+            <div class="tf-answer is-true">TRUE</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measures of Central Tendency: Arithmetic Mean</title>
+    <style>
+        :root {
+            --primary: #0984e3;
+            --secondary: #00cec9;
+            --accent: #d63031;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f2f6;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #636e72; margin-bottom: 40px; }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        /* --- SECTION 1: DEFINITION VISUAL --- */
+        .concept-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        
+        .mass-data {
+            font-size: 0.8em;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            opacity: 0.6;
+        }
+        .data-dot { width: 10px; height: 10px; background: #b2bec3; border-radius: 50%; }
+
+        .arrow-process { font-size: 2em; color: var(--primary); }
+
+        .single-value {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4);
+        }
+
+        /* --- SECTION 2: CHARACTERISTICS GRID --- */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .char-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        .char-icon { font-size: 1.5em; display: block; margin-bottom: 10px; }
+
+        /* --- SECTION 3: FORMULA DECK --- */
+        .formula-deck {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .formula-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        .formula-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        
+        .method-badge {
+            background: var(--dark);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .math-block {
+            background: #f1f2f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2em;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .variable-legend { font-size: 0.85em; color: #666; font-style: italic; }
+
+        /* --- SECTION 4: WEIGHTED MEAN VISUAL --- */
+        .weight-visual {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+        }
+        
+        .weight-bar {
+            width: 60px;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8em;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+
+        .weight-circle {
+            background: var(--dark);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            bottom: -40px;
+            font-size: 0.8em;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Measures of Central Tendency</h1>
+    <p class="subtitle">Focus: Arithmetic Mean (The Representative Value)</p>
+
+    <section class="card">
+        <h2>What is an Average?</h2>
+        <p style="text-align: center;">Condensing a mass of data into a single representative value.</p>
+        
+        <div class="concept-box">
+            <div class="mass-data">
+                <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+                <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+                <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+            </div>
+            <div class="arrow-process">➔</div>
+            <div class="single-value">x̄</div>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center; font-style: italic;">
+            "Neither the smallest nor the largest, but somewhere in the middle."
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Characteristics of a Good Average</h2>
+        <div class="char-grid">
+            <div class="char-item">
+                <span class="char-icon">🧠</span>
+                <strong>Easy to Understand</strong>
+                <p>Ideally simple for everyone to grasp.</p>
+            </div>
+            <div class="char-item">
+                <span class="char-icon">📐</span>
+                <strong>Rigidly Defined</strong>
+                <p>One algebraic formula = One unique answer.</p>
+            </div>
+            <div class="char-item">
+                <span class="char-icon">🧮</span>
+                <strong>Based on All Items</strong>
+                <p>Depends on every single observation.</p>
+            </div>
+            <div class="char-item">
+                <span class="char-icon">⚖️</span>
+                <strong>Sampling Stability</strong>
+                <p>Different samples should yield similar averages.</p>
+            </div>
+            <div class="char-item">
+                <span class="char-icon">➕</span>
+                <strong>Algebraic Treatment</strong>
+                <p>Can be used for further calculations (e.g., Combined Mean).</p>
+            </div>
+            <div class="char-item">
+                <span class="char-icon">🚫</span>
+                <strong>Not Affected by Extremes</strong>
+                <p>Outliers should not distort the value too much.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🧮 Arithmetic Mean (A.M.) Formulas</h2>
+        
+        <h3>A. Individual Series (Raw Data)</h3>
+        <div class="formula-deck">
+            <div class="formula-card">
+                <span class="method-badge">Direct Method</span>
+                <div class="math-block">x̄ = ΣX / N</div>
+                <p class="variable-legend">Sum of all terms divided by number of terms.</p>
+            </div>
+            <div class="formula-card">
+                <span class="method-badge">Short Cut Method</span>
+                <div class="math-block">x̄ = A + (Σdx / N)</div>
+                <p class="variable-legend">A = Assumed Mean, dx = X - A</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">B. Grouped Data (Frequency Distribution)</h3>
+        <div class="formula-deck">
+            <div class="formula-card">
+                <span class="method-badge">Direct Method</span>
+                <div class="math-block">x̄ = ΣfX / Σf</div>
+                <p class="variable-legend">Multiply frequency (f) with variable (X) and sum.</p>
+            </div>
+            <div class="formula-card">
+                <span class="method-badge">Step Deviation</span>
+                <div class="math-block">x̄ = A + [(Σfdx' / Σf) × i]</div>
+                <p class="variable-legend">dx' = (X-A)/i, i = Common Factor</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Special Calculations</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1; border: 1px solid #ddd; padding: 20px; border-radius: 10px;">
+                <h3>Combined Mean</h3>
+                <p>When merging two groups (e.g., Factory A + Factory B).</p>
+                <div class="math-block">x̄₁₂ = (N₁x̄₁ + N₂x̄₂) / (N₁ + N₂)</div>
+            </div>
+
+            <div style="flex: 1; border: 1px solid #ddd; padding: 20px; border-radius: 10px;">
+                <h3>Weighted Mean</h3>
+                <p>When importance (weight) varies.</p>
+                <div class="math-block">x̄_w = ΣwX / Σw</div>
+            </div>
+        </div>
+
+        <h4 style="text-align: center; margin-top: 30px;">Weighted Mean Visualization (Salary Example)</h4>
+        <div class="weight-visual">
+            <div class="weight-bar" style="height: 100%; background: #2d3436;">
+                $1500
+                <div class="weight-circle">10</div>
+            </div>
+            <div class="weight-bar" style="height: 60%; background: #636e72;">
+                $800
+                <div class="weight-circle">20</div>
+            </div>
+            <div class="weight-bar" style="height: 40%; background: #b2bec3;">
+                $500
+                <div class="weight-circle">70</div>
+            </div>
+            <div class="weight-bar" style="height: 20%;">
+                $250
+                <div class="weight-circle">100</div>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.9em; margin-top: 40px;">Height = Salary (X) | Circle = Number of Staff (Weight)</p>
+    </section>
+
+    <section class="card">
+        <h2>🛠️ Illustration Solver (Missing Frequency)</h2>
+        <p><em>From Illustration 9: Average Sale is 19,920. Find missing salesmen count (y) for range 20-24.</em></p>
+        
+        <div style="background: #e1f5fe; padding: 15px; border-radius: 8px;">
+            <strong>Logic:</strong>
+            <ol>
+                <li>Formula: <strong>x̄ = A + (Σfd / Σf)</strong></li>
+                <li>Given: x̄ = 19.92, A = 22, Σf = 90 + y</li>
+                <li>Equation: 19.92 = 22 + (-208 / (90+y))</li>
+                <li>Solve: -2.08 = -208 / (90+y)</li>
+                <li>Result: <strong>y = 10</strong></li>
+            </ol>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties & Types of Averages</title>
+    <style>
+        :root {
+            --am-color: #3498db; /* Blue */
+            --gm-color: #e67e22; /* Orange */
+            --hm-color: #9b59b6; /* Purple */
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f7;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); }
+
+        /* --- SECTION 1: AM PROPERTIES --- */
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .prop-item {
+            background: #f8f9fa;
+            border-left: 5px solid var(--am-color);
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .prop-item strong { display: block; margin-bottom: 5px; color: var(--am-color); }
+        
+        .math-snippet {
+            font-family: 'Courier New', monospace;
+            background: #e1eec3;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* --- SECTION 2: GM & HM COMPARISON --- */
+        .avg-wrapper {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .avg-box {
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .avg-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .gm-head { background: var(--gm-color); }
+        .hm-head { background: var(--hm-color); }
+
+        .avg-body { padding: 20px; }
+
+        .formula-box {
+            background: #fdfdfd;
+            border: 2px dashed #ccc;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2em;
+        }
+
+        .pros-cons { font-size: 0.9em; }
+        .pros { color: green; }
+        .cons { color: red; }
+        .pros::before { content: '✔ '; }
+        .cons::before { content: '✘ '; }
+
+        /* --- SECTION 3: RELATIONSHIPS --- */
+        .relation-bar {
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .rel-box {
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Properties of Averages</h1>
+    <p class="subtitle">Arithmetic Mean • Geometric Mean • Harmonic Mean</p>
+
+    <section class="card">
+        <h2 style="color: var(--am-color);">1. Properties of Arithmetic Mean (A.M.)</h2>
+        <div class="prop-grid">
+            <div class="prop-item">
+                <strong>1. Sum of Deviations is Zero</strong>
+                The sum of (X - Mean) is always 0.
+                <br><span class="math-snippet">Σ(X - X̄) = 0</span>
+            </div>
+            <div class="prop-item">
+                <strong>2. Minimal Squared Deviations</strong>
+                Sum of squares of deviations from Mean is minimum.
+                <br><span class="math-snippet">Σ(X - X̄)² < Σ(X - AnyValue)²</span>
+            </div>
+            <div class="prop-item">
+                <strong>3. Linear Relationship</strong>
+                If data is multiplied by 2, Mean is multiplied by 2. If 5 is added, Mean increases by 5.
+            </div>
+            <div class="prop-item">
+                <strong>4. Combined Mean</strong>
+                Calculated using: <span class="math-snippet">X̄₁₂ = (N₁X̄₁ + N₂X̄₂) / (N₁ + N₂)</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="avg-wrapper">
+        
+        <div class="avg-box">
+            <div class="avg-header gm-head">Geometric Mean (G.M.)</div>
+            <div class="avg-body">
+                <p style="text-align: center;">"The Nth root of the product of N items."</p>
+                <div class="formula-box">
+                    G.M. = <sup>n</sup>√(x₁ · x₂ · ... · xₙ)
+                    <br>or<br>
+                    Antilog (Σ log X / N)
+                </div>
+                
+                <div class="pros-cons">
+                    <p class="pros"><strong>Rigidly Defined:</strong> Based on all items.</p>
+                    <p class="pros"><strong>Less affected by extremes:</strong> Better for percentages/ratios.</p>
+                    <p class="cons"><strong>Complex:</strong> Hard to calculate/understand.</p>
+                    <p class="cons"><strong>Issues:</strong> Becomes 0 if any item is 0. Imaginary if negative.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="avg-box">
+            <div class="avg-header hm-head">Harmonic Mean (H.M.)</div>
+            <div class="avg-body">
+                <p style="text-align: center;">"Reciprocal of the arithmetic mean of reciprocals."</p>
+                <div class="formula-box">
+                    H.M. = N / Σ(1/x)
+                </div>
+                
+                <div class="pros-cons">
+                    <p class="pros"><strong>Good for Rates:</strong> Speed, averages, etc.</p>
+                    <p class="pros"><strong>Weights Small Items:</strong> Gives more weight to smaller values.</p>
+                    <p class="cons"><strong>Difficult:</strong> Hardest to compute.</p>
+                    <p class="cons"><strong>Abstract:</strong> Often doesn't represent an actual value in series.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="card" style="margin-top: 30px; border-top: 5px solid #2c3e50;">
+        <h2>The Golden Relationships</h2>
+        
+        <div class="relation-bar">
+            <span>A.M.</span>
+            <span>≥</span>
+            <span>G.M.</span>
+            <span>≥</span>
+            <span>H.M.</span>
+        </div>
+        <div class="note">Equality holds only if all observations are identical (e.g., 5, 5, 5).</div>
+
+        <div style="background: #f1f2f6; padding: 20px; margin-top: 20px; text-align: center; border-radius: 10px;">
+            <h3>For any two numbers (a, b):</h3>
+            <span style="font-size: 2em; font-family: 'Times New Roman', serif;">
+                (G.M.)² = A.M. × H.M.
+            </span>
+            <p style="color: #666; font-style: italic; margin-top: 10px;">Example: If AM=5, HM=3.2, then GM² = 16 ➔ GM = 4</p>
+        </div>
+    </section>
+
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positional Measures & Mode</title>
+    <style>
+        :root {
+            --median-color: #e84393;
+            --quartile-color: #0984e3;
+            --mode-color: #00b894;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --bg: #f5f6fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #636e72; margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- 1. MEDIAN VISUAL --- */
+        .median-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .data-strip {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .data-item {
+            width: 40px;
+            height: 40px;
+            background: #b2bec3;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .middle-item {
+            background: var(--median-color);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(232, 67, 147, 0.5);
+            z-index: 2;
+        }
+
+        .split-line {
+            position: absolute;
+            height: 60px;
+            width: 2px;
+            background: var(--dark);
+            top: -10px;
+        }
+        
+        .split-label {
+            position: absolute;
+            top: -30px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: var(--median-color);
+        }
+
+        /* --- 2. PARTITION VALUES (Quartiles, etc) --- */
+        .partition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .part-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+        }
+        
+        .part-header {
+            font-weight: bold;
+            color: var(--quartile-color);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            position: relative;
+            margin: 15px 0;
+        }
+        
+        .cut-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: var(--quartile-color);
+            top: 0;
+        }
+
+        /* --- 3. FORMULA BOX --- */
+        .formula-box {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* --- 4. MODE SECTION --- */
+        .mode-section { border-top: 5px solid var(--mode-color); }
+        
+        .mode-visual {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            height: 150px;
+        }
+        
+        .freq-bar {
+            width: 30px;
+            background: #b2bec3;
+            border-radius: 3px 3px 0 0;
+            position: relative;
+        }
+        
+        .highest-bar {
+            background: var(--mode-color);
+        }
+        .highest-bar::after {
+            content: 'Mode';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--mode-color);
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+
+        /* --- 5. EMPIRICAL RELATION --- */
+        .golden-rule {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        
+        .math-eq {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            display: block;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Positional Measures & Mode</h1>
+    <p class="subtitle">Median • Quartiles • Deciles • Percentiles • Mode</p>
+
+    <section class="card">
+        <h2 style="color: var(--median-color);">1. Median (Md)</h2>
+        <p style="text-align: center;">"The Middle-most value when data is arranged in order."</p>
+        
+        <div class="median-visual">
+            <div class="split-label">50% | 50%</div>
+            <div class="data-strip">
+                <div class="data-item">13</div>
+                <div class="data-item">16</div>
+                <div class="data-item">17</div>
+                <div class="data-item">18</div>
+                <div class="data-item middle-item">19</div>
+                <div class="data-item">20</div>
+                <div class="data-item">21</div>
+                <div class="data-item">22</div>
+                <div class="data-item">24</div>
+            </div>
+            <div class="split-line"></div>
+        </div>
+
+        <div class="formula-box">
+            Ungrouped (Odd): (N + 1)/2 th item<br>
+            Ungrouped (Even): Average of (N/2) and (N/2 + 1)
+        </div>
+        <div class="formula-box" style="background: #444; margin-top: 5px;">
+            Grouped Data Formula:<br>
+            Md = L₁ + [ (N/2 - C) / f ] × h
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>2. Partition Values</h2>
+        <p>Dividing the series into equal parts.</p>
+        
+        <div class="partition-grid">
+            <div class="part-card">
+                <div class="part-header">
+                    Quartiles (Q)
+                    <span>4 Parts</span>
+                </div>
+                <div class="bar-container">
+                    <div class="cut-line" style="left: 25%"></div>
+                    <div class="cut-line" style="left: 50%"></div>
+                    <div class="cut-line" style="left: 75%"></div>
+                </div>
+                <p style="font-size: 0.8em;">Q₁ (25%), Q₂ (Median), Q₃ (75%)</p>
+            </div>
+
+            <div class="part-card">
+                <div class="part-header">
+                    Deciles (D)
+                    <span>10 Parts</span>
+                </div>
+                <div class="bar-container">
+                    <div class="cut-line" style="left: 10%"></div>
+                    <div class="cut-line" style="left: 20%"></div>
+                    <div class="cut-line" style="left: 50%"></div>
+                    <div class="cut-line" style="left: 90%"></div>
+                </div>
+                <p style="font-size: 0.8em;">D₁ to D₉. D₅ is Median.</p>
+            </div>
+
+            <div class="part-card">
+                <div class="part-header">
+                    Percentiles (P)
+                    <span>100 Parts</span>
+                </div>
+                <div class="bar-container">
+                    <div class="cut-line" style="left: 1%"></div>
+                    <div class="cut-line" style="left: 50%"></div>
+                    <div class="cut-line" style="left: 99%"></div>
+                </div>
+                <p style="font-size: 0.8em;">P₁ to P₉₉. P₅₀ is Median.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card mode-section">
+        <h2 style="color: var(--mode-color);">3. Mode (Mo)</h2>
+        <p style="text-align: center;">"The value that occurs most frequently."</p>
+
+        <div class="mode-visual">
+            <div class="freq-bar" style="height: 30%"></div>
+            <div class="freq-bar" style="height: 50%"></div>
+            <div class="freq-bar highest-bar" style="height: 90%"></div> <div class="freq-bar" style="height: 60%"></div>
+            <div class="freq-bar" style="height: 20%"></div>
+        </div>
+
+        <div class="formula-box" style="background: var(--mode-color);">
+            Grouped Data Formula:<br>
+            Mo = L₁ + [ (f₀ - f₁) / (2f₀ - f₁ - f₂) ] × h
+        </div>
+        <p style="text-align: center; font-size: 0.8em; margin-top: 10px;">
+            Where f₀ = Modal freq, f₁ = Preceding freq, f₂ = Succeeding freq
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>4. The Empirical Relationship</h2>
+        <p style="text-align: center;">Used for Moderately Skewed Distributions</p>
+        
+        <div class="golden-rule">
+            <span class="math-eq">Mean - Mode = 3 (Mean - Median)</span>
+            <p>Or simply: <strong>Mode = 3 Median - 2 Mean</strong></p>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measures of Dispersion</title>
+    <style>
+        :root {
+            --range-color: #ff7675;
+            --qd-color: #74b9ff;
+            --md-color: #a29bfe;
+            --sd-color: #55efc4;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --bg: #f7f1e3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #636e72; margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- 1. CONCEPT OF DISPERSION --- */
+        .dispersion-concept {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .curve-box {
+            text-align: center;
+        }
+        
+        .bell-curve {
+            width: 200px;
+            height: 100px;
+            border-bottom: 2px solid #333;
+            position: relative;
+        }
+        
+        /* CSS Shapes for Curves */
+        .curve-A {
+            width: 100%; height: 100%;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            border: 2px solid green;
+            position: absolute; bottom: 0;
+        }
+        .curve-B {
+            width: 140%; height: 60%;
+            left: -20%;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            border: 2px solid red;
+            position: absolute; bottom: 0;
+        }
+
+        /* --- 2. TYPES OF MEASURES --- */
+        .measures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .measure-card {
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+        }
+        .m-range { background: var(--range-color); }
+        .m-qd { background: var(--qd-color); }
+        .m-md { background: var(--md-color); }
+        .m-sd { background: var(--sd-color); color: #333; }
+
+        /* --- 3. RANGE VISUAL --- */
+        .range-bar {
+            height: 40px;
+            background: #eee;
+            position: relative;
+            margin: 30px 0;
+            border-radius: 20px;
+        }
+        .min-point, .max-point {
+            position: absolute;
+            top: -25px;
+            font-weight: bold;
+        }
+        .min-point { left: 10%; color: var(--range-color); }
+        .max-point { right: 10%; color: var(--range-color); }
+        
+        .range-span {
+            position: absolute;
+            left: 10%; right: 10%;
+            top: 15px;
+            height: 10px;
+            background: var(--range-color);
+            border-radius: 5px;
+        }
+
+        /* --- 4. QUARTILE DEVIATION --- */
+        .quartile-box {
+            position: relative;
+            height: 60px;
+            background: #dfe6e9;
+            margin: 40px 0;
+            border-radius: 5px;
+        }
+        
+        .q-mark {
+            position: absolute;
+            height: 100%;
+            width: 2px;
+            background: #333;
+            top: 0;
+        }
+        .q-label {
+            position: absolute;
+            top: -25px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .iqr-highlight {
+            position: absolute;
+            left: 25%; width: 50%;
+            height: 100%;
+            background: rgba(116, 185, 255, 0.4);
+            border: 2px dashed var(--qd-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        /* --- 5. MEAN DEVIATION --- */
+        .md-calc {
+            font-family: 'Courier New', monospace;
+            background: #333;
+            color: #eee;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Measures of Dispersion</h1>
+    <p class="subtitle">Scatteredness • Variability • Spread</p>
+
+    <section class="card">
+        <h2>What is Dispersion?</h2>
+        <p style="text-align: center;">Two distributions can have the same Mean but different Variability.</p>
+        
+        <div class="dispersion-concept">
+            <div class="curve-box">
+                <div class="bell-curve">
+                    <div class="curve-A"></div> </div>
+                <p style="color: green;">Less Dispersion (Consistent)</p>
+            </div>
+            <div class="curve-box">
+                <div class="bell-curve">
+                    <div class="curve-B"></div> </div>
+                <p style="color: red;">High Dispersion (Volatile)</p>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.9em; margin-top: 10px;">
+            Example: Shipment methods A (Consistent) vs B (Variable).
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>The 4 Measures</h2>
+        <div class="measures-grid">
+            <div class="measure-card m-range">
+                <h3>Range</h3>
+                <p>Max - Min</p>
+            </div>
+            <div class="measure-card m-qd">
+                <h3>Quartile Dev.</h3>
+                <p>(Q3 - Q1) / 2</p>
+            </div>
+            <div class="measure-card m-md">
+                <h3>Mean Dev.</h3>
+                <p>Avg of |Deviations|</p>
+            </div>
+            <div class="measure-card m-sd">
+                <h3>Standard Dev.</h3>
+                <p>Root Mean Square</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 style="color: var(--range-color);">1. Range</h2>
+        <p style="text-align: center;">Simplest Measure. Affected by extremes.</p>
+        
+        <div class="range-bar">
+            <div class="min-point">Min: 10</div>
+            <div class="range-span"></div>
+            <div class="max-point">Max: 95</div>
+        </div>
+        <p style="text-align: center;">Range = 95 - 10 = <strong>85</strong></p>
+        <p style="text-align: center; font-size: 0.8em; color: #666;">Coeff of Range = (H-L)/(H+L)</p>
+    </section>
+
+    <section class="card">
+        <h2 style="color: var(--qd-color);">2. Quartile Deviation (QD)</h2>
+        <p style="text-align: center;">Semi-Interquartile Range. Covers the middle 50%.</p>
+        
+        <div class="quartile-box">
+            <div class="q-mark" style="left: 25%;"></div>
+            <div class="q-label" style="left: 24%;">Q1</div>
+            
+            <div class="q-mark" style="left: 75%;"></div>
+            <div class="q-label" style="left: 74%;">Q3</div>
+            
+            <div class="iqr-highlight">
+                IQR (Middle 50%)
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <p><strong>Inter Quartile Range (IQR)</strong> = Q3 - Q1</p>
+            <p><strong>Quartile Deviation</strong> = (Q3 - Q1) / 2</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 style="color: var(--md-color);">3. Mean Deviation (MD)</h2>
+        <p style="text-align: center;">Average of Absolute Deviations (ignores signs).</p>
+        
+        <div class="md-calc">
+            Step 1: Find Mean (x̄ = 1351)<br>
+            Step 2: Find |x - x̄| for all items<br>
+            Step 3: Sum them up (Σ|d| = 4000)<br>
+            Step 4: Divide by N (12)<br>
+            --------------------------<br>
+            MD = 4000 / 12 = 333.3
+        </div>
+        
+        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+            <span style="background: #fab1a0; padding: 5px 10px; border-radius: 15px; font-size: 0.8em;">Pro: Based on all items</span>
+            <span style="background: #fab1a0; padding: 5px 10px; border-radius: 15px; font-size: 0.8em;">Con: Ignores signs mathematically</span>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Dispersion: SD & Variance</title>
+    <style>
+        :root {
+            --variance-color: #e67e22;
+            --sd-color: #2ecc71;
+            --range-color: #3498db;
+            --dark: #2c3e50;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--sd-color);
+        }
+
+        /* --- 1. VARIANCE vs SD --- */
+        .concept-split {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .concept-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .var-box { background: #fdf2e9; border: 2px dashed var(--variance-color); }
+        .sd-box { background: #eafaf1; border: 2px solid var(--sd-color); }
+
+        .math-lg {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 10px 0;
+            display: block;
+        }
+
+        /* --- 2. BELL CURVE (CSS Only) --- */
+        .bell-curve-container {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(to bottom, #fff, #f4f7f6);
+            border-bottom: 2px solid #333;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .bell-path {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 180px;
+            background: rgba(46, 204, 113, 0.2);
+            border-top: 3px solid var(--sd-color);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .mean-line {
+            position: absolute;
+            left: 50%; height: 100%; width: 2px;
+            background: #333;
+            border-left: 2px dashed #333;
+        }
+        
+        .sd-marker {
+            position: absolute;
+            bottom: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* --- 3. FORMULA GRID --- */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        .formula-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        /* --- 4. EMPIRICAL RELATIONS --- */
+        .relation-box {
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .relation-eq {
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            margin: 10px 0;
+            color: #f1c40f;
+        }
+
+        /* --- 5. COMBINED SD --- */
+        .combined-sd {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #90caf9;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Advanced Dispersion</h1>
+    <p class="subtitle">Variance • Standard Deviation • Combined SD</p>
+
+    <section class="card">
+        <h2>Variance vs Standard Deviation</h2>
+        <div class="concept-split">
+            <div class="concept-box var-box">
+                <h3 style="color: var(--variance-color);">Variance (σ²)</h3>
+                <p>Mean of Squared Deviations.</p>
+                <span class="math-lg">σ² = Σ(x - μ)² / N</span>
+                <p style="font-size: 0.8em; color: #666;">Problem: Unit is squared (e.g., kg²).</p>
+            </div>
+
+            <div class="concept-box sd-box">
+                <h3 style="color: var(--sd-color);">Standard Deviation (σ)</h3>
+                <p>Root Mean Square Deviation.</p>
+                <span class="math-lg">σ = √Variance</span>
+                <p style="font-size: 0.8em; color: #666;">Benefit: Same unit as data (e.g., kg).</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>The Empirical Rule (68-95-99.7)</h2>
+        <p style="text-align: center;">How data distributes around the Mean in a Normal Distribution.</p>
+        
+        <div class="bell-curve-container">
+            <div class="bell-path"></div>
+            <div class="mean-line"></div>
+            
+            <div class="sd-marker" style="left: 50%; transform: translateX(-50%); bottom: 180px;">Mean (μ)</div>
+            
+            <div class="sd-marker" style="left: 38%;">μ-1σ</div>
+            <div class="sd-marker" style="left: 62%;">μ+1σ</div>
+            <div style="position: absolute; bottom: 40px; width: 100%; text-align: center; color: var(--sd-color); font-weight: bold;">
+                68% of Data
+            </div>
+        </div>
+        
+        <div style="display: flex; justify-content: space-around; margin-top: 10px; font-size: 0.9em;">
+            <span><strong>±1σ:</strong> 68%</span>
+            <span><strong>±2σ:</strong> 95%</span>
+            <span><strong>±3σ:</strong> 99%</span>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🧮 Important Formulas</h2>
+        <div class="formula-grid">
+            <div class="formula-card">
+                <strong>Ungrouped SD (Direct)</strong><br>
+                σ = √[ Σx²/n - (Σx/n)² ]
+            </div>
+            <div class="formula-card">
+                <strong>Grouped SD (Shortcut)</strong><br>
+                σ = √[ Σfd²/N - (Σfd/N)² ]<br>
+                <span style="font-size: 0.7em; color: #555;">(where d = x - A)</span>
+            </div>
+            <div class="formula-card">
+                <strong>Coeff. of Variation (CV)</strong><br>
+                CV = (σ / Mean) × 100
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Combined Standard Deviation</h2>
+        <p style="text-align: center;">Merging two groups (n₁, σ₁) and (n₂, σ₂).</p>
+        
+        <div class="combined-sd">
+            <span class="math-lg" style="font-size: 1.2em;">
+                σ₁₂ = √ [ (n₁σ₁² + n₂σ₂² + n₁d₁² + n₂d₂²) / (n₁ + n₂) ]
+            </span>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Where d₁ = X̄₁ - X̄₁₂  and  d₂ = X̄₂ - X̄₁₂
+            </p>
+        </div>
+    </section>
+
+    <section class="card" style="border-left-color: var(--dark);">
+        <h2>Relations Between Measures</h2>
+        
+        <div class="relation-box">
+            <div class="relation-eq">Range ≈ 6 × SD</div>
+            <div class="relation-eq">QD = (2/3) σ</div>
+            <div class="relation-eq">MD = (4/5) σ</div>
+        </div>
+        
+        <div style="text-align: center; font-style: italic;">
+            "6 QD = 5 MD = 4 SD" (Approx Relation)
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coefficient of Variation & Properties</title>
+    <style>
+        :root {
+            --cv-color: #e84393;
+            --sd-color: #00b894;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --bg: #f5f6fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #636e72; margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--cv-color);
+        }
+
+        /* --- 1. CV SECTION --- */
+        .cv-formula-box {
+            background: #f1f2f6;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-family: 'Courier New', monospace;
+            border: 2px dashed var(--cv-color);
+            margin-bottom: 20px;
+        }
+
+        .comparison-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .comp-item {
+            flex: 1;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .comp-elec { background: #ffeaa7; border: 1px solid #fdcb6e; }
+        .comp-wage { background: #81ecec; border: 1px solid #00cec9; }
+
+        .variability-meter {
+            height: 10px;
+            background: rgba(0,0,0,0.1);
+            margin-top: 10px;
+            border-radius: 5px;
+            position: relative;
+        }
+        .meter-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s;
+        }
+
+        /* --- 2. SD PROPERTIES --- */
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .prop-card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--sd-color);
+        }
+
+        .example-box {
+            background: #2d3436;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+
+        /* --- 3. NORMAL CURVE COVERAGE --- */
+        .coverage-graph {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(to bottom, #ffffff, #f1f2f6);
+            border-bottom: 2px solid #333;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .curve-path {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 220px;
+            background: rgba(0, 184, 148, 0.1);
+            border-top: 3px solid var(--sd-color);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 1;
+        }
+
+        .zone-line {
+            position: absolute;
+            height: 100%;
+            width: 1px;
+            background: rgba(0,0,0,0.2);
+            top: 0;
+            z-index: 0;
+        }
+
+        .zone-label {
+            position: absolute;
+            bottom: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #555;
+            background: rgba(255,255,255,0.8);
+            padding: 2px 5px;
+            border-radius: 3px;
+            z-index: 2;
+        }
+
+        .coverage-bar {
+            position: absolute;
+            bottom: 40px;
+            height: 2px;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .coverage-text {
+            background: #fff;
+            padding: 0 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* --- 4. FORMULA RECAP --- */
+        .recap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .recap-item {
+            background: #6c5ce7;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Coefficient of Variation & Properties</h1>
+    <p class="subtitle">Comparing Variability • Empirical Rules</p>
+
+    <section class="card">
+        <h2>1. Coefficient of Variation (C.V.)</h2>
+        <p style="text-align: center;">Relative measure. Independent of units. Used for comparison.</p>
+        
+        <div class="cv-formula-box">
+            CV = (Standard Deviation / Mean) × 100
+        </div>
+
+        <h4 style="text-align: center;">Electricity Charges vs Wages (Illustration 66)</h4>
+        <div class="comparison-grid">
+            <div class="comp-item comp-elec">
+                <strong>Electricity</strong><br>
+                Mean: 2400 | SD: 120
+                <div class="cv-formula-box" style="font-size: 1em; padding: 5px; margin: 10px 0; border: none; background: rgba(255,255,255,0.5);">
+                    CV = 5%
+                </div>
+                <div class="variability-meter">
+                    <div class="meter-fill" style="width: 80%; background: #d63031;"></div>
+                </div>
+                <span style="color: #d63031; font-weight: bold;">More Variable</span>
+            </div>
+
+            <div class="comp-item comp-wage">
+                <strong>Direct Wages</strong><br>
+                Mean: 42000 | SD: 1200
+                <div class="cv-formula-box" style="font-size: 1em; padding: 5px; margin: 10px 0; border: none; background: rgba(255,255,255,0.5);">
+                    CV = 2.9%
+                </div>
+                <div class="variability-meter">
+                    <div class="meter-fill" style="width: 40%; background: #00b894;"></div>
+                </div>
+                <span style="color: #00b894; font-weight: bold;">Less Variable</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" style="border-color: var(--sd-color);">
+        <h2>2. Properties of Standard Deviation</h2>
+        <div class="prop-grid">
+            <div class="prop-card">
+                <strong>1. Independent of Origin</strong>
+                <p>Adding/Subtracting a constant does NOT change SD.</p>
+                <div class="example-box">
+                    Data A: 3, 4, 10 (SD = x)<br>
+                    Data B: 5, 6, 12 (+2)<br>
+                    Result: SD remains 'x'
+                </div>
+            </div>
+
+            <div class="prop-card">
+                <strong>2. Dependent on Scale</strong>
+                <p>Multiplying/Dividing changes SD by the same factor.</p>
+                <div class="example-box">
+                    Data A: 2, 4, 7 (SD = y)<br>
+                    Data B: 4, 8, 14 (×2)<br>
+                    Result: SD becomes '2y'
+                </div>
+            </div>
+
+            <div class="prop-card">
+                <strong>3. Minimum Squares</strong>
+                <p>Sum of squared deviations is minimal when taken from Mean.</p>
+                <div class="example-box">Σ(x - x̄)² is Least</div>
+            </div>
+            
+            <div class="prop-card">
+                <strong>4. First 'n' Natural Numbers</strong>
+                <p>Formula for SD:</p>
+                <div class="example-box">√[(n² - 1) / 12]</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>3. Data Coverage (Normal Distribution)</h2>
+        <p style="text-align: center;">Percentage of terms covered by Mean ± Measures</p>
+
+        <div class="coverage-graph">
+            <div class="curve-path"></div>
+            
+            <div class="zone-line" style="left: 50%; border-left: 2px dashed #333;"></div>
+            <div class="zone-label" style="left: 48%; bottom: 220px;">Mean (X)</div>
+
+            <div class="zone-line" style="left: 35%;"></div> <div class="zone-line" style="left: 65%;"></div> <div class="zone-line" style="left: 20%;"></div> <div class="zone-line" style="left: 80%;"></div> <div class="coverage-bar" style="left: 35%; width: 30%; bottom: 120px;">
+                <span class="coverage-text">X ± SD (68.27%)</span>
+            </div>
+            <div class="coverage-bar" style="left: 20%; width: 60%; bottom: 80px;">
+                <span class="coverage-text">X ± 2SD (95.45%)</span>
+            </div>
+            <div class="coverage-bar" style="left: 10%; width: 80%; bottom: 40px;">
+                <span class="coverage-text">X ± 3SD (99.73%)</span>
+            </div>
+            
+            <div class="zone-label" style="left: 42%; bottom: 160px; color: #e17055;">X ± QD (50%)</div>
+        </div>
+
+        <div style="margin-top: 20px; background: #ffeaa7; padding: 10px; border-radius: 5px; text-align: center;">
+            <strong>Relationship:</strong> 6 QD ≈ 5 MD ≈ 4 SD
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>4. Comparison of Measures</h2>
+        <table style="width:100%; text-align: left; border-collapse: collapse;">
+            <tr style="background: #2d3436; color: white;">
+                <th style="padding: 10px;">Measure</th>
+                <th style="padding: 10px;">Pros</th>
+                <th style="padding: 10px;">Cons</th>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;"><strong>Range</strong></td>
+                <td>Easy to calculate</td>
+                <td>Unstable, Ignores most data</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;"><strong>Quartile Dev.</strong></td>
+                <td>Better than Range, Good for open class</td>
+                <td>Ignores 50% data, Sampling instability</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px;"><strong>Mean Dev.</strong></td>
+                <td>Based on all items</td>
+                <td>Ignores +/- signs, No algebraic use</td>
+            </tr>
+            <tr style="background: #eafaf1;">
+                <td style="padding: 10px;"><strong>Standard Dev.</strong></td>
+                <td>Most reliable, Algebraic use, Squares deviations</td>
+                <td>Affected by extremes (squares)</td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>5. Formula Recapitulation</h2>
+        <div class="recap-grid">
+            <div class="recap-item">Range = L - S</div>
+            <div class="recap-item">Coeff Range = (L-S)/(L+S)</div>
+            <div class="recap-item">QD = (Q3 - Q1) / 2</div>
+            <div class="recap-item">MD = Σ|x - A| / N</div>
+            <div class="recap-item">SD = √(Σ(x-x̄)² / N)</div>
+            <div class="recap-item">CV = (SD/Mean) × 100</div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skewness: Asymmetry in Data</title>
+    <style>
+        :root {
+            --sym-color: #3498db; /* Blue */
+            --pos-color: #e74c3c; /* Red */
+            --neg-color: #27ae60; /* Green */
+            --dark: #2c3e50;
+            --bg: #f4f6f7;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1, h2 { text-align: center; color: var(--dark); }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 40px; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- 1. SKEWNESS CURVES (SVG) --- */
+        .curves-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .curve-card {
+            flex: 1;
+            min-width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .svg-box {
+            width: 100%;
+            height: 150px;
+            background: #fafafa;
+            border-bottom: 2px solid #333;
+            position: relative;
+        }
+
+        /* --- 2. RELATIONSHIP TABLE --- */
+        .rel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .rel-table th, .rel-table td { padding: 12px; border: 1px solid #eee; text-align: center; }
+        .rel-table th { background: var(--dark); color: white; }
+
+        /* --- 3. FORMULA BOX --- */
+        .formula-card {
+            background: #fff3cd;
+            border-left: 5px solid #f1c40f;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .math { font-family: 'Courier New', monospace; font-weight: bold; }
+
+        /* --- 4. KELLY & BOWLEY --- */
+        .measure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .measure-box {
+            background: #eafaf1;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #a3e4d7;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Skewness</h1>
+    <p class="subtitle">Measure of Asymmetry (Lack of Symmetry)</p>
+
+    <section class="card">
+        <h2>Types of Skewness</h2>
+        <div class="curves-grid">
+            
+            <div class="curve-card" style="border-top: 5px solid var(--neg-color);">
+                <h3 style="color: var(--neg-color);">Negative Skew (-ve)</h3>
+                <p>Tail extends to Left</p>
+                <div class="svg-box">
+                    <svg viewBox="0 0 200 100" width="100%" height="100%">
+                        <path d="M10,100 Q40,90 120,10 Q160,10 190,100" fill="none" stroke="#27ae60" stroke-width="3"/>
+                        <line x1="80" y1="100" x2="80" y2="60" stroke="#777" stroke-dasharray="4"/>
+                        <text x="75" y="55" font-size="10">Mean</text>
+                        
+                        <line x1="120" y1="100" x2="120" y2="20" stroke="#777" stroke-dasharray="4"/>
+                        <text x="115" y="15" font-size="10">Mode</text>
+                    </svg>
+                </div>
+                <p><strong>Mean < Median < Mode</strong></p>
+                <p><em>(See Figure-4 & Figure-2 context)</em></p>
+            </div>
+
+            <div class="curve-card" style="border-top: 5px solid var(--sym-color);">
+                <h3 style="color: var(--sym-color);">Symmetrical (Normal)</h3>
+                <p>Perfect Bell Curve</p>
+                <div class="svg-box">
+                    <svg viewBox="0 0 200 100" width="100%" height="100%">
+                        <path d="M10,100 Q50,100 100,10 Q150,100 190,100" fill="none" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="100" x2="100" y2="10" stroke="#777" stroke-dasharray="4"/>
+                        <text x="85" y="90" font-size="10">Mean=Med=Mode</text>
+                    </svg>
+                </div>
+                <p><strong>Mean = Median = Mode</strong></p>
+                <p><em>(See Figure-3 context)</em></p>
+            </div>
+
+            <div class="curve-card" style="border-top: 5px solid var(--pos-color);">
+                <h3 style="color: var(--pos-color);">Positive Skew (+ve)</h3>
+                <p>Tail extends to Right</p>
+                <div class="svg-box">
+                    <svg viewBox="0 0 200 100" width="100%" height="100%">
+                        <path d="M10,100 Q40,10 80,10 Q160,90 190,100" fill="none" stroke="#e74c3c" stroke-width="3"/>
+                         <line x1="80" y1="100" x2="80" y2="20" stroke="#777" stroke-dasharray="4"/>
+                        <text x="75" y="15" font-size="10">Mode</text>
+
+                        <line x1="120" y1="100" x2="120" y2="60" stroke="#777" stroke-dasharray="4"/>
+                        <text x="115" y="55" font-size="10">Mean</text>
+                    </svg>
+                </div>
+                <p><strong>Mode < Median < Mean</strong></p>
+                <p><em>(See Figure-2 context)</em></p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Measures of Skewness</h2>
+        
+        <div class="formula-card">
+            <h3>1. Karl Pearson's Coefficient (Most Used)</h3>
+            <p class="math">Sk = (Mean - Mode) / SD</p>
+            <p>If Mode is ill-defined:</p>
+            <p class="math">Sk = 3(Mean - Median) / SD</p>
+            <p><em>Range: Usually ±1 (can be ±3)</em></p>
+        </div>
+
+        <div class="measure-grid">
+            <div class="measure-box">
+                <strong>2. Bowley's (Quartile)</strong>
+                <p class="math">Sk = (Q3 + Q1 - 2Md) / (Q3 - Q1)</p>
+                <p>Based on Quartiles. Range ±1.</p>
+            </div>
+            <div class="measure-box">
+                <strong>3. Kelly's (Percentile)</strong>
+                <p class="math">Sk = (P90 + P10 - 2P50) / (P90 - P10)</p>
+                <p>Based on Deciles/Percentiles.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Quartile Distances</h2>
+        <table class="rel-table">
+            <tr>
+                <th>Type</th>
+                <th>Relationship (Q3, Q1, Median)</th>
+            </tr>
+            <tr>
+                <td style="color: var(--sym-color);">Symmetrical</td>
+                <td>(Q3 - Md) = (Md - Q1)</td>
+            </tr>
+            <tr>
+                <td style="color: var(--pos-color);">Positive Skew</td>
+                <td>(Q3 - Md) > (Md - Q1)</td>
+            </tr>
+            <tr>
+                <td style="color: var(--neg-color);">Negative Skew</td>
+                <td>(Q3 - Md) < (Md - Q1)</td>
+            </tr>
+        </table>
+    </section>
+
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical Diagrams Gallery</title>
+    <style>
+        :root {
+            --primary: #2ecc71; /* Green for Histogram/WagonR */
+            --grey: #7f8c8d; /* Grey for Amaze */
+            --dark: #2c3e50;
+            --bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7f6;
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 40px; }
+
+        /* --- GRID LAYOUT --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h2 { 
+            text-align: center; 
+            font-size: 1.2em; 
+            margin-bottom: 20px; 
+            color: #555;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* --- 1. PIE CHART (Car Sales) --- */
+        .pie-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            position: relative;
+        }
+
+        .pie-chart {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            /* Data: WagonR 144deg, S-Cross 108deg, Amaze 54deg, Punch 36deg, City 18deg */
+            background: conic-gradient(
+                #27ae60 0deg 144deg,      /* Wagon-R (Dark Green) */
+                #2ecc71 144deg 252deg,    /* S-Cross (Light Green) */
+                #7f8c8d 252deg 306deg,    /* Amaze (Grey) */
+                #82ccdd 306deg 342deg,    /* Punch (Blue/Greenish) */
+                #dfe6e9 342deg 360deg     /* City (Pale) */
+            );
+            border: 4px solid white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* Labels with Arrows (simulated) */
+        .label { position: absolute; font-weight: bold; background: white; padding: 2px 8px; border: 1px solid #ccc; font-size: 0.8em; }
+        .l-wagon { right: 20px; top: 50%; }
+        .l-scross { left: 40px; bottom: 40px; }
+        .l-amaze { left: 20px; top: 40%; }
+        .l-punch { left: 80px; top: 20px; }
+        .l-city { right: 80px; top: 10px; }
+
+        /* --- 2. HISTOGRAM + POLYGON --- */
+        .graph-box {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            background: #fff;
+        }
+
+        /* Bars (CSS Grid for alignment) */
+        .bar-container {
+            display: flex;
+            align-items: flex-end;
+            height: 100%;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .bar {
+            flex: 1;
+            background: #4cd137; /* Green */
+            border: 1px solid white;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .bar:hover { opacity: 1; background: #44bd32; }
+
+        /* X-Axis Labels */
+        .x-axis {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.7em;
+            color: #666;
+            padding-left: 10px;
+        }
+
+        /* Frequency Polygon Overlay (SVG) */
+        .poly-svg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        /* --- 3. SKEWNESS CURVES --- */
+        .skew-legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+        .dot { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+
+        /* --- 4. OGIVES --- */
+        .ogive-box {
+            position: relative;
+            height: 300px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+        }
+        .median-drop {
+            position: absolute;
+            top: 150px; /* Junction point */
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #333;
+            border-left: 2px dashed #333;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Statistical Diagrams Gallery</h1>
+
+    <div class="gallery-grid">
+
+        <div class="card">
+            <h2>1. Pie Chart: Car Sales</h2>
+            <div class="pie-container">
+                <div class="pie-chart"></div>
+                <div class="label l-wagon">Wagon-R</div>
+                <div class="label l-scross">S-Cross</div>
+                <div class="label l-amaze">Amaze</div>
+                <div class="label l-punch">Punch</div>
+                <div class="label l-city">City</div>
+            </div>
+            <p style="text-align: center; font-size: 0.9em; margin-top: 10px;">
+                Total: 360° | Area ∝ Frequency
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>2. Histogram & Frequency Polygon</h2>
+            <div class="graph-box">
+                <div class="bar-container">
+                    <div class="bar" style="height: 0%;"></div> <div class="bar" style="height: 50%;"></div> <div class="bar" style="height: 65%;"></div> <div class="bar" style="height: 95%;"></div> <div class="bar" style="height: 85%;"></div> <div class="bar" style="height: 65%;"></div> <div class="bar" style="height: 35%;"></div> <div class="bar" style="height: 15%;"></div> <div class="bar" style="height: 0%;"></div>
+                </div>
+
+                <svg class="poly-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polyline points="
+                        5,100 
+                        15,50 
+                        26,35 
+                        37,5 
+                        48,15 
+                        59,35 
+                        70,65 
+                        81,85 
+                        92,100" 
+                        fill="none" stroke="#333" stroke-width="2" stroke-dasharray="4,2"
+                    />
+                    <circle cx="37" cy="5" r="1.5" fill="#333" /> </svg>
+            </div>
+            <div class="x-axis">
+                <span>39.5</span><span>59.5</span><span>79.5</span><span>99.5</span><span>119.5</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Types of Skewness</h2>
+            <div class="graph-box" style="border: 1px solid #eee;">
+                <svg viewBox="0 0 200 120" style="width:100%; height:100%;">
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#eee" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+
+                    <path d="M10,110 Q30,10 50,10 Q100,60 190,110" fill="none" stroke="#7f8c8d" stroke-width="2" />
+                    
+                    <path d="M10,110 Q50,110 100,10 Q150,110 190,110" fill="none" stroke="#f1c40f" stroke-width="2" opacity="0.6" />
+
+                    <path d="M10,110 Q100,60 150,10 Q170,10 190,110" fill="none" stroke="#2ecc71" stroke-width="2" />
+                </svg>
+            </div>
+            <div class="skew-legend">
+                <span><span class="dot" style="background:#7f8c8d"></span> Positive</span>
+                <span><span class="dot" style="background:#f1c40f"></span> Symmetrical</span>
+                <span><span class="dot" style="background:#2ecc71"></span> Negative</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Ogives (Median Intersection)</h2>
+            <div class="ogive-box">
+                <svg viewBox="0 0 200 150" style="width:100%; height:100%;">
+                    <path d="M10,150 C60,140 100,50 190,10" fill="none" stroke="#333" stroke-width="2" />
+                    <text x="150" y="30" font-size="8">Less-Than</text>
+
+                    <path d="M10,10 C60,50 100,140 190,150" fill="none" stroke="#2ecc71" stroke-width="2" stroke-dasharray="5,3"/>
+                    <text x="30" y="30" font-size="8" fill="#2ecc71">More-Than</text>
+
+                    <circle cx="100" cy="80" r="3" fill="red" />
+                    
+                    <line x1="100" y1="80" x2="100" y2="150" stroke="red" stroke-width="1" stroke-dasharray="2" />
+                    <text x="105" y="140" font-size="8" fill="red" style="transform: rotate(-90deg); transform-origin: 105px 140px;">MEDIAN</text>
+                </svg>
+            </div>
+            <p style="text-align: center; margin-top: 10px;">Intersection = Median Value</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Statistics Formula Sheet</title>
+    <style>
+        :root {
+            --header-bg: #2c3e50;
+            --section-title: #2980b9;
+            --formula-bg: #f4f6f7;
+            --accent: #e74c3c;
+            --text: #2c3e50;
+            --border: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: var(--text);
+            background: #eef2f3;
+        }
+
+        .sheet-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--header-bg);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 { margin: 0; color: var(--header-bg); text-transform: uppercase; letter-spacing: 2px; }
+        p { margin: 5px 0 0; color: #7f8c8d; }
+
+        /* GRID SYSTEM */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .section-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: var(--section-title);
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        /* FORMULA ROW STYLING */
+        .f-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .f-row:last-child { border-bottom: none; }
+
+        .f-name { font-size: 0.85em; font-weight: bold; color: #555; width: 40%; }
+        
+        .f-math { 
+            font-family: 'Times New Roman', serif; 
+            font-size: 1.1em; 
+            background: var(--formula-bg);
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: #000;
+            width: 55%;
+            text-align: center;
+        }
+
+        .note { font-size: 0.7em; color: #999; margin-top: 2px; display: block; font-style: italic; }
+
+        /* SPECIAL HIGHLIGHTS */
+        .golden-rule {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            text-align: center;
+            padding: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        /* PRINT BUTTON */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .sheet-container { box-shadow: none; padding: 0; }
+            .print-btn { display: none; }
+            .formula-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sheet-container">
+    <header>
+        <h1>Statistics Formula Sheet</h1>
+        <p>Central Tendency • Dispersion • Skewness</p>
+    </header>
+
+    <div class="formula-grid">
+
+        <div class="section-card">
+            <div class="card-header">1. Basics & Frequency Dist.</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Class Mark (x)</div>
+                    <div class="f-math">(Upper + Lower) / 2</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Frequency Density</div>
+                    <div class="f-math">Freq / Class Width</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Relative Frequency</div>
+                    <div class="f-math">Class Freq / Total Freq</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Inclusive to Exclusive</div>
+                    <div class="f-math">Limit ± (Gap / 2)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">2. Arithmetic Mean (X̄)</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Direct Method<br><span class="note">Grouped Data</span></div>
+                    <div class="f-math">Σfx / N</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Short-cut Method<br><span class="note">A = Assumed Mean</span></div>
+                    <div class="f-math">A + (Σfd / N)</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Step-Deviation<br><span class="note">i = Common Factor</span></div>
+                    <div class="f-math">A + [(Σfd' / N) × i]</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Combined Mean</div>
+                    <div class="f-math">(N₁X̄₁ + N₂X̄₂) / (N₁+N₂)</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Weighted Mean</div>
+                    <div class="f-math">Σwx / Σw</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">3. Median & Partitions</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Median Location<br><span class="note">Individual / Discrete</span></div>
+                    <div class="f-math">(N + 1) / 2 th item</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Median Formula<br><span class="note">Continuous Series</span></div>
+                    <div class="f-math">L₁ + [ (N/2 - C) / f ] × h</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Quartiles (Q₁)<br><span class="note">Continuous Series</span></div>
+                    <div class="f-math">L₁ + [ (N/4 - C) / f ] × h</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Quartiles (Q₃)<br><span class="note">Continuous Series</span></div>
+                    <div class="f-math">L₁ + [ (3N/4 - C) / f ] × h</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">4. Mode (Z)</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">By Inspection</div>
+                    <div class="f-math">Most Frequent Value</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Grouping Formula<br><span class="note">f₀=Mode, f₁=Pre, f₂=Post</span></div>
+                    <div class="f-math">L₁ + [ (f₀ - f₁) / (2f₀ - f₁ - f₂) ] × h</div>
+                </div>
+                <div class="golden-rule">
+                    Mode = 3 Median - 2 Mean
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">5. Dispersion (Distance)</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Range</div>
+                    <div class="f-math">L - S</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Coeff. of Range</div>
+                    <div class="f-math">(L - S) / (L + S)</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Inter-Quartile Range</div>
+                    <div class="f-math">Q₃ - Q₁</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Quartile Deviation (QD)</div>
+                    <div class="f-math">(Q₃ - Q₁) / 2</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Coeff. of QD</div>
+                    <div class="f-math">(Q₃ - Q₁) / (Q₃ + Q₁)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">6. Mean & Standard Deviation</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Mean Deviation (MD)</div>
+                    <div class="f-math">Σ|x - A| / N</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Coeff. of MD</div>
+                    <div class="f-math">MD / A</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Variance (σ²)</div>
+                    <div class="f-math">Σ(x - x̄)² / N</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Standard Deviation (σ)<br><span class="note">Direct Method</span></div>
+                    <div class="f-math">√ [ (Σfx²/N) - (Σfx/N)² ]</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Standard Deviation (σ)<br><span class="note">Step-Deviation</span></div>
+                    <div class="f-math">√ [ (Σfd'²/N) - (Σfd'/N)² ] × i</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Coeff. of Variation (CV)</div>
+                    <div class="f-math">(σ / x̄) × 100</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">7. Measures of Skewness</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">Karl Pearson (Mode)</div>
+                    <div class="f-math">(Mean - Mode) / σ</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Karl Pearson (Median)</div>
+                    <div class="f-math">3(Mean - Median) / σ</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Bowley (Quartile)</div>
+                    <div class="f-math">(Q₃ + Q₁ - 2Md) / (Q₃ - Q₁)</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Kelly (Percentile)</div>
+                    <div class="f-math">(P₉₀ + P₁₀ - 2P₅₀) / (P₉₀ - P₁₀)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">8. Key Relationships</div>
+            <div class="card-body">
+                <div class="f-row">
+                    <div class="f-name">AM, GM, HM</div>
+                    <div class="f-math">AM ≥ GM ≥ HM</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Two Numbers</div>
+                    <div class="f-math">GM² = AM × HM</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Dispersion Rule</div>
+                    <div class="f-math">6 QD ≈ 5 MD ≈ 4 SD</div>
+                </div>
+                <div class="f-row">
+                    <div class="f-name">Normal Dist. Coverage</div>
+                    <div class="f-math">X̄ ± σ = 68.27%</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print Formula Sheet</button>
+
+</body>
+</html>
+
+</body>
+</html>
+</body>
+</html>
